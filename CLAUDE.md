@@ -22,8 +22,8 @@ flutter test --update-goldens store_screenshots/
 
 Store screenshots (`store_screenshots/`, not part of `flutter test`): the real
 app with `showcase_settings.json`, a fixed app list and mocked platform
-channels (installed apps, calendar event), on a 1080×2340 / 3.0 phone with a
-drawn three-button nav bar. The files keep their `.jpg` names but hold PNG
+channels (installed apps, calendar event), on the phone from
+`../graphix/tools/store_phone.dart`. The files keep their `.jpg` names but hold PNG
 data — `graphix/apps/launcher/store.yaml` and the Instagram decks reference them; the renderer
 reads either. Then re-render the slides with
 `/usr/bin/python3 ../graphix/tools/make_slides_v2.py ../graphix/apps/launcher/store.yaml`.
