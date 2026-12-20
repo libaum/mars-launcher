@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/apps_manager.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
@@ -30,7 +31,7 @@ class _HiddenAppsState extends State<HiddenApps> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    const title = "Hidden apps";
+    final title = context.l10n.settingsHiddenApps;
 
     return GestureDetector(
       onDoubleTap: () {
@@ -58,8 +59,8 @@ class _HiddenAppsState extends State<HiddenApps> with WidgetsBindingObserver {
             children: [
               Align(
                 alignment: Alignment.topLeft,
-                child: const Padding(
-                  padding: EdgeInsets.fromLTRB(50, 20, 0, 0),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(50, 20, 0, 0),
                   child: Text(
                     title,
                     textAlign: TextAlign.left,

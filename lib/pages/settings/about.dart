@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
 import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/services/service_locator.dart';
@@ -38,6 +39,45 @@ class _CreditsState extends State<Credits> with WidgetsBindingObserver {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 
+  /// "Weather data by {source} ({license})." with both placeholders as links;
+  /// the sentence around them comes from the translation, so the links can
+  /// sit wherever the language puts them.
+  Widget _weatherAttribution(BuildContext context, Color primary, Color secondary) {
+    const sourceMark = '\u0001';
+    const licenseMark = '\u0002';
+    final linkStyle = TextStyle(color: primary, decoration: TextDecoration.underline);
+    final links = <String, TextSpan>{
+      sourceMark: TextSpan(
+        text: 'open-meteo',
+        style: linkStyle,
+        recognizer: TapGestureRecognizer()..onTap = () => _open('https://open-meteo.com/'),
+      ),
+      licenseMark: TextSpan(
+        text: context.l10n.aboutLicense,
+        style: linkStyle,
+        recognizer: TapGestureRecognizer()
+          ..onTap = () => _open('https://github.com/open-meteo/open-meteo/blob/main/LICENSE'),
+      ),
+    };
+    final sentence = context.l10n.aboutWeatherAttribution(sourceMark, licenseMark);
+    final children = <InlineSpan>[];
+    var rest = sentence;
+    while (rest.isNotEmpty) {
+      final next = RegExp('[$sourceMark$licenseMark]').firstMatch(rest);
+      if (next == null) {
+        children.add(TextSpan(text: rest));
+        break;
+      }
+      if (next.start > 0) children.add(TextSpan(text: rest.substring(0, next.start)));
+      children.add(links[next.group(0)]!);
+      rest = rest.substring(next.end);
+    }
+    return Text.rich(TextSpan(
+      style: TEXT_STYLE_ABOUT_BODY.copyWith(fontSize: 13, height: 1.5, color: secondary),
+      children: children,
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final primary = Theme.of(context).primaryColor;
@@ -70,43 +110,15 @@ class _CreditsState extends State<Credits> with WidgetsBindingObserver {
                   Text('Mars Launcher', style: TEXT_STYLE_SETTINGS_TITLE),
                   const SizedBox(height: 20),
                   // This app — personal "why", in primary (white).
-                  Text(
-                    'A few years ago, I read Cal Newport\'s Digital Minimalism and started thinking about how a smartphone could feel calmer and more intentional. I couldn\'t switch to a dumb phone, but I wanted mine to feel that way, so I built the launcher I was missing.',
-                    style: bodyPrimary,
-                  ),
+                  Text(context.l10n.aboutStory1, style: bodyPrimary),
                   const SizedBox(height: 12),
-                  Text(
-                    'I\'ve used it every day since then, gradually adapting it to fit my real life. Over time, it evolved into a fast and focused home screen, with small, thoughtful tools and gesture-based interactions that stay out of the way. The goal was never to add more, but to make using my phone feel simpler.',
-                    style: bodyPrimary,
-                  ),
+                  Text(context.l10n.aboutStory2, style: bodyPrimary),
                   const SizedBox(height: 12),
-                  Text(
-                    'What started as a personal tool became the phone experience I wanted to share with others. Perhaps it can make your phone feel a little calmer and more intentional too. :)',
-                    style: bodyPrimary,
-                  ),
-
+                  Text(context.l10n.aboutStory3, style: bodyPrimary),
                   const SizedBox(height: 12),
 
                   // API attribution — belongs to this app's weather feature.
-                  Text.rich(TextSpan(
-                    style: TEXT_STYLE_ABOUT_BODY.copyWith(fontSize: 13, height: 1.5, color: secondary),
-                    children: [
-                      const TextSpan(text: 'Weather data by '),
-                      TextSpan(
-                        text: 'open-meteo',
-                        style: TextStyle(color: primary, decoration: TextDecoration.underline),
-                        recognizer: TapGestureRecognizer()..onTap = () => _open('https://open-meteo.com/'),
-                      ),
-                      const TextSpan(text: ' ('),
-                      TextSpan(
-                        text: 'license',
-                        style: TextStyle(color: primary, decoration: TextDecoration.underline),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () => _open('https://github.com/open-meteo/open-meteo/blob/main/LICENSE'),
-                      ),
-                      const TextSpan(text: ').'),
-                    ],
-                  )),
+                  _weatherAttribution(context, primary, secondary),
 
 
 
@@ -117,16 +129,13 @@ class _CreditsState extends State<Credits> with WidgetsBindingObserver {
 
 
                   // About Mars — shared philosophy, grayed, identical across all apps.
-                  Text(
-                    'Mars — Minimalist And Really Simple. A growing family of small, calm tools built around one idea: solve one problem well, and never fight for your attention. No ads, no tracking, nothing built to keep you hooked. Made by one person, out of conviction — tools that work for you, not on you.',
-                    style: bodySecondary,
-                  ),
+                  Text(context.l10n.aboutMars, style: bodySecondary),
                   const SizedBox(height: 30),
 
 
-                  _LinkRow(label: 'More Mars apps', onTap: () => _open(marsDevPage)),
-                  _LinkRow(label: 'Get in touch', onTap: () => _open('mailto:$supportEmail?subject=Mars%20Launcher%20feedback')),
-                  _LinkRow(label: 'Rate Mars Launcher', onTap: () => _open(storeUrl)),
+                  _LinkRow(label: context.l10n.aboutMoreApps, onTap: () => _open(marsDevPage)),
+                  _LinkRow(label: context.l10n.aboutGetInTouch, onTap: () => _open('mailto:$supportEmail?subject=Mars%20Launcher%20feedback')),
+                  _LinkRow(label: context.l10n.aboutRate, onTap: () => _open(storeUrl)),
                   const SizedBox(height: 20),
 
 

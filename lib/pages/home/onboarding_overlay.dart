@@ -3,6 +3,7 @@
 /// the flow. Shown once — see [Keys.onboardingCompleted].
 
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 
 enum _StepKind {
   /// Text only, dark overlay.
@@ -20,50 +21,27 @@ enum _StepKind {
 
 class _Step {
   final String title;
-  final String body;
 
-  /// The one phrase inside [body] that carries the accent color. Mars keeps
-  /// red meaningful — at most one red element per screen.
-  final String? accent;
+  /// May hold one phrase in `[brackets]`: it carries the accent color. Mars
+  /// keeps red meaningful — at most one red element per screen.
+  final String body;
   final _StepKind kind;
 
-  const _Step(this.title, this.body, this.kind, {this.accent});
+  const _Step(this.title, this.body, this.kind);
 
   double get scrimOpacity => kind == _StepKind.plain ? 0.72 : 0.35;
 }
 
-const _steps = <_Step>[
-  _Step(
-    'Welcome to Mars',
-    "Not much here. That's the point.",
-    _StepKind.plain,
-  ),
-  _Step(
-    'Your shortcuts',
-    'Hold a slot to set an app. Tap it to open.',
-    _StepKind.frame,
-    accent: 'Hold a slot',
-  ),
-  _Step(
-    'Search',
-    'Swipe up to find any other app.',
-    _StepKind.swipeUp,
-    accent: 'Swipe up',
-  ),
-  _Step(
-    'Settings',
-    'Hold anywhere on empty space to make Mars yours.',
-    _StepKind.hold,
-    accent: 'Hold anywhere on empty space',
-  ),
-  _Step(
-    'The rest is yours',
-    'Widgets, themes, gestures. Discover them as you go, '
-    'or peek at the cheat sheet in settings.',
-    _StepKind.plain,
-    accent: 'cheat sheet',
-  ),
-];
+List<_Step> _stepsFor(AppLocalizations l10n) => [
+      _Step(l10n.onboardingWelcomeTitle, l10n.onboardingWelcomeBody, _StepKind.plain),
+      _Step(l10n.onboardingShortcutsTitle, l10n.onboardingShortcutsBody, _StepKind.frame),
+      _Step(l10n.cheatSearch, l10n.onboardingSearchBody, _StepKind.swipeUp),
+      _Step(l10n.settingsTitle, l10n.onboardingSettingsBody, _StepKind.hold),
+      _Step(l10n.onboardingRestTitle, l10n.onboardingRestBody, _StepKind.plain),
+    ];
+
+/// Number of steps; fixed, independent of the language.
+const _stepCount = 5;
 
 const _kAnimDuration = Duration(milliseconds: 450);
 const _kSideMargin = 34.0;
@@ -93,7 +71,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
   Rect? _targetRect;
   late final AnimationController _pulse;
 
-  _Step get _step => _steps[_index];
+  _Step get _step => _stepsFor(context.l10n)[_index];
 
   @override
   void initState() {
@@ -135,7 +113,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
   }
 
   void _next() {
-    if (_index == _steps.length - 1) {
+    if (_index == _stepCount - 1) {
       widget.onFinished();
       return;
     }
@@ -152,7 +130,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
   Widget build(BuildContext context) {
     final accentColor = Theme.of(context).colorScheme.secondary;
     final size = MediaQuery.of(context).size;
-    final isLast = _index == _steps.length - 1;
+    final isLast = _index == _stepCount - 1;
 
     return GestureDetector(
       /// Swallow every gesture so no step opens a real function.
@@ -331,18 +309,12 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
   }
 
   TextSpan _bodySpan(Color accentColor) {
-    final accent = _step.accent;
-    final start = accent == null ? -1 : _step.body.indexOf(accent);
-    if (accent == null || start < 0) {
-      return TextSpan(text: _step.body);
-    }
+    final parts = splitHighlight(_step.body);
+    if (parts == null) return TextSpan(text: stripHighlight(_step.body));
     return TextSpan(children: [
-      TextSpan(text: _step.body.substring(0, start)),
-      TextSpan(
-        text: accent,
-        style: TextStyle(color: accentColor),
-      ),
-      TextSpan(text: _step.body.substring(start + accent.length)),
+      TextSpan(text: parts.$1),
+      TextSpan(text: parts.$2, style: TextStyle(color: accentColor)),
+      TextSpan(text: parts.$3),
     ]);
   }
 
@@ -353,7 +325,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 8, _kSideMargin - 12, 0),
-          child: _OverlayButton(label: 'Skip', onPressed: widget.onFinished),
+          child: _OverlayButton(label: context.l10n.onboardingSkip, onPressed: widget.onFinished),
         ),
       ),
     );
@@ -374,7 +346,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
                 width: 80,
                 child: _index == 0
                     ? null
-                    : _OverlayButton(label: 'Back', onPressed: _back),
+                    : _OverlayButton(label: context.l10n.onboardingBack, onPressed: _back),
               ),
               Expanded(child: Center(child: _buildDots(accentColor))),
               SizedBox(
@@ -382,7 +354,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: _OverlayButton(
-                      label: isLast ? 'Done' : 'Next', onPressed: _next),
+                      label: isLast ? context.l10n.done : context.l10n.onboardingNext, onPressed: _next),
                 ),
               ),
             ],
@@ -396,7 +368,7 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (int i = 0; i < _steps.length; i++)
+        for (int i = 0; i < _stepCount; i++)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: AnimatedContainer(

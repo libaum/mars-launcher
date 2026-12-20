@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
+import 'package:mars_launcher/strings.dart';
 import 'package:mars_launcher/logic/calendar_manager.dart';
 import 'package:mars_launcher/logic/shortcut_manager.dart';
 import 'package:mars_launcher/pages/todo_list.dart';
@@ -31,8 +33,13 @@ class _EventViewState extends State<EventView> {
         return ValueListenableBuilder<String>(
           valueListenable: calenderLogic.eventNotifier,
           builder: (context, event, child) {
+            /// The manager reports "no event" as a fixed English sentinel;
+            /// only the label shown here is translated.
+            final label = event == Strings.textCalendarEmpty
+                ? context.l10n.calendarNoEvents
+                : event;
             final displayText = _fitFromEnd(
-                event, constraints.maxWidth - _kCalendarHPad * 2, style);
+                label, constraints.maxWidth - _kCalendarHPad * 2, style);
             return TextButton(
               onPressed: () => appShortcutsManager.calendarAppNotifier.value.open(),
               onLongPress: () {

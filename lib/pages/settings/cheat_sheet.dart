@@ -1,30 +1,30 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
-import 'package:mars_launcher/strings.dart';
 import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 
-const _sections = <(String, List<(String, String)>)>[
-  ('Core', [
-    ('Tap app', 'Open'),
-    ('Hold app', 'Set app'),
-    ('Hold anywhere', 'Settings'),
-    ('Double tap', 'Toggle theme'),
-  ]),
-  ('Navigation', [
-    ('Swipe up', 'Search'),
-    ('Swipe down', 'Mars apps'),
-    ('Swipe left', 'Quick app 1'),
-    ('Swipe right', 'Quick app 2'),
-  ]),
-  ('Widgets', [
-    ('Tap widget', 'Open linked app'),
-    ('Hold clock', 'Alarm maker'),
-    ('Hold event', 'Todo list'),
-    ('Hold temp', 'Sunrise/sunset, UV'),
-  ]),
-];
+List<(String, List<(String, String)>)> _sections(AppLocalizations l10n) => [
+      (l10n.cheatSectionCore, [
+        (l10n.cheatTapApp, l10n.cheatOpen),
+        (l10n.cheatHoldApp, l10n.cheatSetApp),
+        (l10n.cheatHoldAnywhere, l10n.settingsTitle),
+        (l10n.cheatDoubleTap, l10n.cheatToggleTheme),
+      ]),
+      (l10n.cheatSectionNavigation, [
+        (l10n.cheatSwipeUp, l10n.cheatSearch),
+        (l10n.cheatSwipeDown, l10n.settingsMarsApps),
+        (l10n.settingsSwipeLeft, l10n.cheatQuickApp(1)),
+        (l10n.settingsSwipeRight, l10n.cheatQuickApp(2)),
+      ]),
+      (l10n.cheatSectionWidgets, [
+        (l10n.cheatTapWidget, l10n.cheatOpenLinkedApp),
+        (l10n.cheatHoldClock, l10n.cheatAlarmMaker),
+        (l10n.cheatHoldEvent, l10n.cheatTodoList),
+        (l10n.cheatHoldTemp, l10n.cheatSunUv),
+      ]),
+    ];
 
 class FlightManual extends StatelessWidget {
   final themeManager = getIt<ThemeManager>();
@@ -58,14 +58,14 @@ class FlightManual extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(Strings.cheatSheetTitle, style: TEXT_STYLE_SETTINGS_TITLE),
+                Text(context.l10n.cheatSheetTitle, style: TEXT_STYLE_SETTINGS_TITLE),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(0, 0, 0, 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (final section in _sections) ...[
+                        for (final section in _sections(context.l10n)) ...[
                           _SectionHeader(title: section.$1),
                           for (final entry in section.$2)
                             _CheatRow(action: entry.$1, result: entry.$2),

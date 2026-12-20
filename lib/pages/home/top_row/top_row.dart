@@ -1,6 +1,7 @@
 /// Top row of home screen, contains widgets from pages/fragments/top_row
 
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import 'package:mars_launcher/logic/battery_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
@@ -87,7 +88,7 @@ void openCreateAlarmDialog(context, isDarkMode) async {
   var time = await showTimePicker(
     context: context,
     initialTime: TimeOfDay.now(),
-    helpText: "Create a new alarm",
+    helpText: AppLocalizations.of(context).alarmDialogTitle,
     builder: (context, child) {
       return Theme(
         data: isDarkMode ? themeManager.darkTheme : themeManager.lightTheme,

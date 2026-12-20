@@ -9,7 +9,6 @@ import 'package:mars_launcher/constants/method_channels.dart';
 
 /// Text scale per font size level (small, medium, large).
 const List<double> FONT_SCALE_FACTORS = [0.85, 1.0, 1.2];
-const List<String> FONT_SCALE_LABELS = ["S", "M", "L"];
 
 class SettingsManager {
   static const MethodChannel _openDefaultLauncherSettingsChannel = MethodChannel(MethodChannels.openDefaultLauncherSettings);

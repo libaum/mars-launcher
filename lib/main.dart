@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/pages/font_scale.dart';
 import 'package:mars_launcher/pages/home/home.dart';
 import 'package:mars_launcher/services/service_locator.dart';
@@ -53,7 +56,20 @@ class MarsLauncher extends StatelessWidget {
                 theme: themeManager.lightTheme,
                 darkTheme: themeManager.darkTheme,
                 themeMode: themeMode,
-                builder: (context, child) => AppFontScale(child: child!),
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: (context, child) {
+                  /// DateFormat (clock, sunrise) and context-free toasts
+                  /// follow the language the app resolved to.
+                  Intl.defaultLocale = Localizations.localeOf(context).toLanguageTag();
+                  currentL10n = AppLocalizations.of(context);
+                  return AppFontScale(child: child!);
+                },
                 home: homeScreen!);
           })),
       child: const Home(),
