@@ -310,7 +310,7 @@ abstract class AppLocalizations {
   /// **'Widgets'**
   String get cheatSectionWidgets;
 
-  /// Cheat sheet, left column (the gesture): tapping an app name. Left column is narrow: max ~14 chars.
+  /// Cheat sheet, left column (the gesture): tapping an app name. Left column: max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Tap app'**
@@ -322,7 +322,7 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get cheatOpen;
 
-  /// Cheat sheet, left column: long-pressing a shortcut slot. Max ~14 chars.
+  /// Cheat sheet, left column: long-pressing a shortcut slot. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Hold app'**
@@ -334,13 +334,13 @@ abstract class AppLocalizations {
   /// **'Set app'**
   String get cheatSetApp;
 
-  /// Cheat sheet, left column: long-pressing empty space on the home screen (opens settings). Max ~14 chars.
+  /// Cheat sheet, left column: long-pressing empty space on the home screen (opens settings). Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Hold anywhere'**
   String get cheatHoldAnywhere;
 
-  /// Cheat sheet, left column: double-tapping the screen. Max ~14 chars.
+  /// Cheat sheet, left column: double-tapping the screen. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Double tap'**
@@ -352,7 +352,7 @@ abstract class AppLocalizations {
   /// **'Toggle theme'**
   String get cheatToggleTheme;
 
-  /// Cheat sheet, left column: swiping up on the home screen (opens app search). Max ~14 chars.
+  /// Cheat sheet, left column: swiping up on the home screen (opens app search). Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Swipe up'**
@@ -364,7 +364,7 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get cheatSearch;
 
-  /// Cheat sheet, left column: swiping down on the home screen (shows the Mars apps). Max ~14 chars.
+  /// Cheat sheet, left column: swiping down on the home screen (shows the Mars apps). Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Swipe down'**
@@ -376,7 +376,7 @@ abstract class AppLocalizations {
   /// **'Quick app {number}'**
   String cheatQuickApp(int number);
 
-  /// Cheat sheet, left column: tapping a top-row widget (clock, battery, weather, calendar). Max ~14 chars.
+  /// Cheat sheet, left column: tapping a top-row widget (clock, battery, weather, calendar). Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Tap widget'**
@@ -388,7 +388,7 @@ abstract class AppLocalizations {
   /// **'Open linked app'**
   String get cheatOpenLinkedApp;
 
-  /// Cheat sheet, left column: long-pressing the clock. Max ~14 chars.
+  /// Cheat sheet, left column: long-pressing the clock. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Hold clock'**
@@ -400,7 +400,7 @@ abstract class AppLocalizations {
   /// **'Alarm maker'**
   String get cheatAlarmMaker;
 
-  /// Cheat sheet, left column: long-pressing the next-calendar-event widget. Max ~14 chars.
+  /// Cheat sheet, left column: long-pressing the next-calendar-event widget. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Hold event'**
@@ -412,7 +412,7 @@ abstract class AppLocalizations {
   /// **'Todo list'**
   String get cheatTodoList;
 
-  /// Cheat sheet, left column: long-pressing the temperature widget. Short form of 'temperature'. Max ~14 chars.
+  /// Cheat sheet, left column: long-pressing the temperature widget. Short form of 'temperature'. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'Hold temp'**
@@ -472,19 +472,19 @@ abstract class AppLocalizations {
   /// **'Widgets, themes, gestures. Discover them as you go, or peek at the [cheat sheet] in settings.'**
   String get onboardingRestBody;
 
-  /// Small button top right: end the first-run intro. Max ~10 chars.
+  /// Small button top right: end the first-run intro. Max ~12 chars.
   ///
   /// In en, this message translates to:
   /// **'Skip'**
   String get onboardingSkip;
 
-  /// Small button bottom left: previous intro step. Max ~10 chars.
+  /// Small button bottom left: previous intro step. Max ~12 chars.
   ///
   /// In en, this message translates to:
   /// **'Back'**
   String get onboardingBack;
 
-  /// Small button bottom right: next intro step. Max ~10 chars.
+  /// Small button bottom right: next intro step. Max ~12 chars.
   ///
   /// In en, this message translates to:
   /// **'Next'**
@@ -562,7 +562,7 @@ abstract class AppLocalizations {
   /// **'To-Dos'**
   String get todoTitle;
 
-  /// Small lowercase text button next to the to-do title that deletes every to-do. Max ~14 chars.
+  /// Small lowercase text button next to the to-do title that deletes every to-do. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'clear all'**
@@ -658,7 +658,7 @@ abstract class AppLocalizations {
   /// **'Weather data by {source} ({license}).'**
   String aboutWeatherAttribution(String source, String license);
 
-  /// Lowercase link text in the weather credit line, opens the open-meteo software license. Max ~14 chars.
+  /// Lowercase link text in the weather credit line, opens the open-meteo software license. Max ~16 chars.
   ///
   /// In en, this message translates to:
   /// **'license'**

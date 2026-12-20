@@ -45,6 +45,7 @@ const _stepCount = 5;
 
 const _kAnimDuration = Duration(milliseconds: 450);
 const _kSideMargin = 34.0;
+const _kNavButtonWidth = 104.0;
 const _kFrameMargin = 20.0;
 
 /// Shared text height of the three pointing steps, as a fraction of the screen.
@@ -343,14 +344,14 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
           child: Row(
             children: [
               SizedBox(
-                width: 80,
+                width: _kNavButtonWidth,
                 child: _index == 0
                     ? null
                     : _OverlayButton(label: context.l10n.onboardingBack, onPressed: _back),
               ),
               Expanded(child: Center(child: _buildDots(accentColor))),
               SizedBox(
-                width: 80,
+                width: _kNavButtonWidth,
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: _OverlayButton(
@@ -403,9 +404,14 @@ class _OverlayButton extends StatelessWidget {
         foregroundColor: WidgetStateProperty.all(Colors.white),
         overlayColor: WidgetStateProperty.all(Colors.transparent),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w300),
+      /// Translations can be longer than "Next": shrink rather than wrap.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          label,
+          maxLines: 1,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w300),
+        ),
       ),
     );
   }

@@ -31,8 +31,29 @@ class FlightManual extends StatelessWidget {
 
   FlightManual({super.key});
 
+  /// The gesture column is as wide as its longest label (translations vary a
+  /// lot), at least 130 and at most 45 % of the screen.
+  double _actionWidth(BuildContext context, List<String> actions) {
+    final scaler = MediaQuery.textScalerOf(context);
+    var widest = 0.0;
+    for (final action in actions) {
+      final painter = TextPainter(
+        text: TextSpan(text: action, style: TEXT_STYLE_SETTINGS_ITEM),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+    }
+    final max = MediaQuery.sizeOf(context).width * 0.45;
+    return (widest + 16).clamp(130.0, max < 130.0 ? 130.0 : max);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final sections = _sections(context.l10n);
+    final actionWidth = _actionWidth(
+        context, [for (final s in sections) for (final e in s.$2) e.$1]);
     return GestureDetector(
       onDoubleTap: themeManager.toggleTheme,
       child: Scaffold(
@@ -65,10 +86,13 @@ class FlightManual extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (final section in _sections(context.l10n)) ...[
+                        for (final section in sections) ...[
                           _SectionHeader(title: section.$1),
                           for (final entry in section.$2)
-                            _CheatRow(action: entry.$1, result: entry.$2),
+                            _CheatRow(
+                                action: entry.$1,
+                                result: entry.$2,
+                                actionWidth: actionWidth),
                         ],
                       ],
                     ),
@@ -105,7 +129,9 @@ class _SectionHeader extends StatelessWidget {
 class _CheatRow extends StatelessWidget {
   final String action;
   final String result;
-  const _CheatRow({required this.action, required this.result});
+  final double actionWidth;
+  const _CheatRow(
+      {required this.action, required this.result, required this.actionWidth});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +143,7 @@ class _CheatRow extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           SizedBox(
-            width: 130,
+            width: actionWidth,
             child: Text(
               action,
               style: TEXT_STYLE_SETTINGS_ITEM.copyWith(
