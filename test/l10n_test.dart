@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
+import 'package:mars_launcher/main.dart' show resolveLocale;
 
 /// Every translation must keep the English placeholders and the one
 /// `[highlight]` pair of the onboarding texts, or the UI shows raw markup.
@@ -40,6 +42,27 @@ void main() {
       }
     });
   }
+
+  test('resolveLocale maps devices to the shipped languages', () {
+    const supported = [
+      Locale('en'),
+      Locale('de'),
+      Locale('zh'),
+      Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+    ];
+    const hant = Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant');
+    expect(resolveLocale(const Locale('de', 'AT'), supported), const Locale('de'));
+    expect(resolveLocale(const Locale('zh', 'TW'), supported), hant);
+    expect(resolveLocale(const Locale('zh', 'HK'), supported), hant);
+    expect(
+        resolveLocale(
+            const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW'),
+            supported),
+        hant);
+    expect(resolveLocale(const Locale('zh', 'CN'), supported), const Locale('zh'));
+    expect(resolveLocale(const Locale('ar'), supported), const Locale('en'));
+    expect(resolveLocale(null, supported), const Locale('en'));
+  });
 
   test('splitHighlight finds the bracketed phrase', () {
     expect(splitHighlight('[Hold a slot] to set an app.'),

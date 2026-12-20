@@ -6,24 +6,33 @@ import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 
 List<(String, List<(String, String)>)> _sections(AppLocalizations l10n) => [
-      (l10n.cheatSectionCore, [
-        (l10n.cheatTapApp, l10n.cheatOpen),
-        (l10n.cheatHoldApp, l10n.cheatSetApp),
-        (l10n.cheatHoldAnywhere, l10n.settingsTitle),
-        (l10n.cheatDoubleTap, l10n.cheatToggleTheme),
-      ]),
-      (l10n.cheatSectionNavigation, [
-        (l10n.cheatSwipeUp, l10n.cheatSearch),
-        (l10n.cheatSwipeDown, l10n.settingsMarsApps),
-        (l10n.settingsSwipeLeft, l10n.cheatQuickApp(1)),
-        (l10n.settingsSwipeRight, l10n.cheatQuickApp(2)),
-      ]),
-      (l10n.cheatSectionWidgets, [
-        (l10n.cheatTapWidget, l10n.cheatOpenLinkedApp),
-        (l10n.cheatHoldClock, l10n.cheatAlarmMaker),
-        (l10n.cheatHoldEvent, l10n.cheatTodoList),
-        (l10n.cheatHoldTemp, l10n.cheatSunUv),
-      ]),
+      (
+        l10n.cheatSectionCore,
+        [
+          (l10n.cheatTapApp, l10n.cheatOpen),
+          (l10n.cheatHoldApp, l10n.cheatSetApp),
+          (l10n.cheatHoldAnywhere, l10n.settingsTitle),
+          (l10n.cheatDoubleTap, l10n.cheatToggleTheme),
+        ]
+      ),
+      (
+        l10n.cheatSectionNavigation,
+        [
+          (l10n.cheatSwipeUp, l10n.cheatSearch),
+          (l10n.cheatSwipeDown, l10n.settingsMarsApps),
+          (l10n.settingsSwipeLeft, l10n.cheatQuickApp(1)),
+          (l10n.settingsSwipeRight, l10n.cheatQuickApp(2)),
+        ]
+      ),
+      (
+        l10n.cheatSectionWidgets,
+        [
+          (l10n.cheatTapWidget, l10n.cheatOpenLinkedApp),
+          (l10n.cheatHoldClock, l10n.cheatAlarmMaker),
+          (l10n.cheatHoldEvent, l10n.cheatTodoList),
+          (l10n.cheatHoldTemp, l10n.cheatSunUv),
+        ]
+      ),
     ];
 
 class FlightManual extends StatelessWidget {
@@ -31,29 +40,38 @@ class FlightManual extends StatelessWidget {
 
   FlightManual({super.key});
 
-  /// The gesture column is as wide as its longest label (translations vary a
-  /// lot), at least 130 and at most 45 % of the screen.
-  double _actionWidth(BuildContext context, List<String> actions) {
-    final scaler = MediaQuery.textScalerOf(context);
+  static double _widest(BuildContext context, Iterable<String> texts) {
+    final style =
+        DefaultTextStyle.of(context).style.merge(TEXT_STYLE_SETTINGS_ITEM);
     var widest = 0.0;
-    for (final action in actions) {
+    for (final text in texts) {
       final painter = TextPainter(
-        text: TextSpan(text: action, style: TEXT_STYLE_SETTINGS_ITEM),
+        text: TextSpan(text: text, style: style),
         textDirection: Directionality.of(context),
-        textScaler: scaler,
+        textScaler: MediaQuery.textScalerOf(context),
         maxLines: 1,
       )..layout();
       if (painter.width > widest) widest = painter.width;
     }
-    final max = MediaQuery.sizeOf(context).width * 0.45;
-    return (widest + 16).clamp(130.0, max < 130.0 ? 130.0 : max);
+    return widest;
+  }
+
+  /// Width of the gesture column. 130 as always, wider only for languages
+  /// whose gesture names are longer — and only as far as the longest result
+  /// still fits on one line beside it.
+  static double _actionWidth(BuildContext context, double available,
+      List<(String, List<(String, String)>)> sections) {
+    final entries = [for (final s in sections) ...s.$2];
+    final actions = _widest(context, entries.map((e) => e.$1)) + 8;
+    final results = _widest(context, entries.map((e) => e.$2)) + 4;
+    final room = available - results;
+    final width = actions < room ? actions : room;
+    return width < 130 ? 130 : width;
   }
 
   @override
   Widget build(BuildContext context) {
     final sections = _sections(context.l10n);
-    final actionWidth = _actionWidth(
-        context, [for (final s in sections) for (final e in s.$2) e.$1]);
     return GestureDetector(
       onDoubleTap: themeManager.toggleTheme,
       child: Scaffold(
@@ -79,24 +97,29 @@ class FlightManual extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.cheatSheetTitle, style: TEXT_STYLE_SETTINGS_TITLE),
+                Text(context.l10n.cheatSheetTitle,
+                    style: TEXT_STYLE_SETTINGS_TITLE),
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final section in sections) ...[
-                          _SectionHeader(title: section.$1),
-                          for (final entry in section.$2)
-                            _CheatRow(
-                                action: entry.$1,
-                                result: entry.$2,
-                                actionWidth: actionWidth),
+                  child: LayoutBuilder(builder: (context, constraints) {
+                    final actionWidth =
+                        _actionWidth(context, constraints.maxWidth, sections);
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(0, 0, 0, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final section in sections) ...[
+                            _SectionHeader(title: section.$1),
+                            for (final entry in section.$2)
+                              _CheatRow(
+                                  action: entry.$1,
+                                  result: entry.$2,
+                                  actionWidth: actionWidth),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  }),
                 ),
               ],
             ),
