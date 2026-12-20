@@ -62,10 +62,14 @@ class FlightManual extends StatelessWidget {
   static double _actionWidth(BuildContext context, double available,
       List<(String, List<(String, String)>)> sections) {
     final entries = [for (final s in sections) ...s.$2];
-    final actions = _widest(context, entries.map((e) => e.$1)) + 8;
+    final actions = _widest(context, entries.map((e) => e.$1)) + 16;
+    // Never narrower than the longest single word: it cannot wrap.
+    final longestWord =
+        _widest(context, entries.expand((e) => e.$1.split(' '))) + 16;
     final results = _widest(context, entries.map((e) => e.$2)) + 4;
     final room = available - results;
-    final width = actions < room ? actions : room;
+    var width = actions < room ? actions : room;
+    if (width < longestWord) width = longestWord;
     return width < 130 ? 130 : width;
   }
 

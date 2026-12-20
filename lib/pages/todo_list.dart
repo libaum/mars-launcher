@@ -45,10 +45,18 @@ class _TodoListState extends State<TodoList> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title,
-                      textAlign: TextAlign.left,
-                      style: TEXT_STYLE_TODO_TITLE,
+                    /// Shrinks instead of overflowing when a translated
+                    /// title and "clear all" don't fit side by side.
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          title,
+                          textAlign: TextAlign.left,
+                          style: TEXT_STYLE_TODO_TITLE,
+                        ),
+                      ),
                     ),
                   TextButton(
                       onPressed: () {
