@@ -10,8 +10,12 @@
         android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
     <uses-permission
         android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Weather and sunrise/sunset only need an approximate position, so
+         the precise-location permission (which the `location` plugin adds
+         via manifest merge) is removed. -->
     <uses-permission
-        android:name="android.permission.ACCESS_FINE_LOCATION"/>
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:node="remove"/>
     <uses-permission
         android:name="android.permission.INTERNET"/>
     <!-- The `location` plugin declares these unconditionally for its

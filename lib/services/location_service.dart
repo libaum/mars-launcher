@@ -59,6 +59,9 @@ class LocationService {
   /// give up after [LOCATION_TIMEOUT_SECONDS]; callers fall back to the last
   /// known coordinates.
   updateLocation() async {
+    /// Weather only needs a coarse position; low accuracy matches the
+    /// ACCESS_COARSE_LOCATION-only manifest.
+    await location.changeSettings(accuracy: LocationAccuracy.low);
     locationData = await location
         .getLocation()
         .timeout(const Duration(seconds: LOCATION_TIMEOUT_SECONDS));
