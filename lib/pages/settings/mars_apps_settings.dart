@@ -5,13 +5,13 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/data/mars_apps.dart';
 import 'package:mars_launcher/logic/apps_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/logic/utils.dart';
 import 'package:mars_launcher/services/service_locator.dart';
-import 'package:mars_launcher/strings.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
 import 'package:mars_launcher/theme/theme_manager.dart';
 
@@ -40,17 +40,17 @@ class MarsAppsSettings extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         actionsAlignment: MainAxisAlignment.spaceBetween,
-        title: Text("Remove \"$name\"?", style: TEXT_STYLE_DIALOG_TITLE),
+        title: Text(context.l10n.marsAppsRemoveTitle(name), style: TEXT_STYLE_DIALOG_TITLE),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             style: buttonStyle,
-            child: const Text("Cancel"),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: getDialogButtonStyle(isThemeDark(context), isDestructive: true),
-            child: const Text("Remove"),
+            child: Text(context.l10n.remove),
           ),
         ],
       ),
@@ -86,10 +86,10 @@ class MarsAppsSettings extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.topLeft,
-                child: const Padding(
-                  padding: EdgeInsets.fromLTRB(50, 20, 0, 0),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(50, 20, 0, 0),
                   child: Text(
-                    Strings.marsAppsTitle,
+                    context.l10n.settingsMarsApps,
                     textAlign: TextAlign.left,
                     style: TEXT_STYLE_SETTINGS_TITLE,
                   ),
@@ -140,9 +140,9 @@ class MarsAppsSettings extends StatelessWidget {
                                 if (unlocked)
                                   TextButton(
                                     onPressed: () => _addApp(context),
-                                    child: const Align(
+                                    child: Align(
                                       alignment: Alignment.centerLeft,
-                                      child: Text(Strings.marsAppsAdd,
+                                      child: Text(context.l10n.marsAppsAdd,
                                           style: TEXT_STYLE_SETTINGS_ITEM),
                                     ),
                                   ),
@@ -231,9 +231,9 @@ class _AddMarsAppDialogState extends State<_AddMarsAppDialog> {
     final packageName = _controller.text.trim();
     String? error;
     if (!isValidPackageName(packageName)) {
-      error = "Not a valid package name.";
+      error = context.l10n.marsAppsInvalidPackage;
     } else if (widget.isTaken(packageName)) {
-      error = "Already in the list.";
+      error = context.l10n.marsAppsAlreadyListed;
     }
     if (error != null) {
       setState(() => _errorText = error);
@@ -249,7 +249,7 @@ class _AddMarsAppDialogState extends State<_AddMarsAppDialog> {
 
     return AlertDialog(
       actionsAlignment: MainAxisAlignment.spaceBetween,
-      title: const Text(Strings.marsAppsAddTitle, style: TEXT_STYLE_DIALOG_TITLE),
+      title: Text(context.l10n.marsAppsAddTitle, style: TEXT_STYLE_DIALOG_TITLE),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -272,12 +272,12 @@ class _AddMarsAppDialogState extends State<_AddMarsAppDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context, null),
           style: buttonStyle,
-          child: const Text("Cancel"),
+          child: Text(context.l10n.cancel),
         ),
         TextButton(
           onPressed: _submit,
           style: buttonStyle,
-          child: const Text("Add"),
+          child: Text(context.l10n.add),
         ),
       ],
     );

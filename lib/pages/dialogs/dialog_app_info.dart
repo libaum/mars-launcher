@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/apps_manager.dart';
@@ -29,7 +30,7 @@ class AppInfoDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _ActionRow(
-            label: "Rename",
+            label: context.l10n.appMenuRename,
             color: dialogTextColor,
             onTap: () async {
               final result = await showDialog(
@@ -38,9 +39,9 @@ class AppInfoDialog extends StatelessWidget {
               );
               if (result != null) {
                 appsManager.addOrUpdateRenamedApp(appInfo, result);
-                var message = "Renamed \"${appInfo.appName}\" to \"$result\".";
+                var message = context.l10n.toastRenamed(appInfo.appName, result);
                 if (appInfo.appName == result) {
-                  message = "Reset name to \"${appInfo.appName}\"";
+                  message = context.l10n.toastNameReset(appInfo.appName);
                 }
                 Fluttertoast.showToast(
                     msg: message,
@@ -50,19 +51,19 @@ class AppInfoDialog extends StatelessWidget {
             },
           ),
           _ActionRow(
-            label: "Hide",
+            label: context.l10n.appMenuHide,
             color: dialogTextColor,
             onTap: () {
               appsManager.updateHiddenApps(appInfo.packageName, true);
               Fluttertoast.showToast(
-                  msg: "${appInfo.appName} is now hidden!",
+                  msg: context.l10n.toastAppHidden(appInfo.appName),
                   backgroundColor: Theme.of(context).primaryColor,
                   textColor: Theme.of(context).scaffoldBackgroundColor);
               Navigator.pop(context, null);
             },
           ),
           _ActionRow(
-            label: "Info",
+            label: context.l10n.appMenuInfo,
             color: dialogTextColor,
             onTap: () {
               appInfo.openSettings();
@@ -71,7 +72,7 @@ class AppInfoDialog extends StatelessWidget {
           ),
           if (!appInfo.systemApp)
             _ActionRow(
-              label: "Uninstall",
+              label: context.l10n.appMenuUninstall,
               color: COLOR_ACCENT,
               onTap: () {
                 appInfo.uninstall();

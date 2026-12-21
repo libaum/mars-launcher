@@ -242,3 +242,6 @@ apk_archive/
 mars_settings.json
 
 .claude/
+
+# Localization work files (translation pipeline, never committed)
+/l10n_work/

@@ -1,34 +1,10 @@
+/// Fixed, untranslated values. Every user-facing text lives in
+/// `lib/l10n/app_en.arb` (see `context.l10n`); these are internal sentinels.
 class Strings {
-  /// Settings page names
-  static const settingsTitle = "Settings";
-  static const settingsClockApp = "Clock";
-  static const settingsBattery = "Battery";
-  static const settingsWeatherApp = "Weather";
-  static const settingsCalendarApp = "Calendar";
-  static const settingsSwipeLeft = "Swipe left";
-  static const settingsSwipeRight = "Swipe right";
-  static const settingsHiddenApps = "Hidden apps";
-  static const settingsMarsApps = "Mars apps";
-  static const marsAppsTitle = "Mars apps";
-  static const marsAppsAdd = "+ add app";
-  static const marsAppsAddTitle = "Add by package name";
-  static const settingsCredits = "About";
-  static const settingsColors = "Colors";
-  static const settingsMore = "More";
-  static const settingsChangeDefaultLauncher = "Set default launcher";
-  static const settingsAppNumber = "App number";
-  static const String settingsKeyboardAutofocus = "Keyboard on search";
-
-  static const settingsGroupAppShortcuts = " App shortcuts";
-  static const settingsGroupAppearance = " Appearance";
-  static const settingsGroupOther = " Other";
-
-  static const creditsTitle = "About";
-  static const cheatSheetTitle = "Cheat Sheet";
+  /// Unused settings page `colors.dart` (not reachable from the UI).
   static const settingsColorsTitle = "Colors";
   static const settingsColorsSearchColor = "Search color";
   static const settingsColorsBackground = "Background color";
-  static const settingsFontSize = "Font size";
 
   /// Standard names
   static const appNameUninitialized = slotDefault;
@@ -38,18 +14,13 @@ class Strings {
   static const packageNameWeatherUninitialized = "uninitialized weather app";
   static const packageNameSwipeLeftUninitialized = "uninitialized swipe left app";
   static const packageNameSwipeRightUninitialized = "uninitialized swipe right app";
+
+  /// What [CalenderManager] reports when no event is left today; `EventView`
+  /// shows the translated `calendarNoEvents` instead.
   static const textCalendarEmpty = "no events";
 
   /// Default slots
   static const slotDefault = ' + ';
-
-  /// Shown wherever no app is set yet: in an empty shortcut slot and as the
-  /// sublabel of a settings row. The gestures themselves are explained once
-  /// by the first-run onboarding overlay, so the slots stay plain.
-  static const notSet = 'Not set';
-
-  /// Flight manual
-  static const settingsFlightManual = "Cheat sheet";
 }
 
 /// Shared preferences keys

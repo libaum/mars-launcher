@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/utils.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
@@ -17,7 +18,7 @@ class RenameAppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        "Rename \"${appInfo.appName}\"",
+        context.l10n.renameDialogTitle(appInfo.appName),
         style: TEXT_STYLE_DIALOG_TITLE,
       ),
       content: Column(
@@ -79,7 +80,7 @@ class _AppNameTextFieldWithValidation extends State<AppNameTextFieldWithValidati
               filled: true,
               fillColor: isDarkMode ? Colors.white.withValues(alpha: 0.07) : Colors.white,
               focusColor: isDarkMode ? Colors.white : Colors.black,
-              hintText: "Enter new name",
+              hintText: context.l10n.renameHint,
               hintStyle: TextStyle(
                 color: Colors.black54,
               )),
@@ -99,12 +100,12 @@ class _AppNameTextFieldWithValidation extends State<AppNameTextFieldWithValidati
                     }
                   },
                   style: resetButtonStyle,
-                  child: const Text("Reset")),
+                  child: Text(context.l10n.reset)),
               TextButton(
                 onPressed: () {
                   var newName = _controller.text.trim();
                   if (newName.isEmpty) {
-                    setErrorText("Name can't be empty.");
+                    setErrorText(context.l10n.renameErrorEmpty);
                   } else if (newName == widget.currentDisplayName && displayNameEqualsAppName) {
                     /// If name didn't change, don't call logic
                     Navigator.pop(context, null);
@@ -114,7 +115,7 @@ class _AppNameTextFieldWithValidation extends State<AppNameTextFieldWithValidati
                   }
                 },
                 style: buttonStyle,
-                child: const Text("Change"),
+                child: Text(context.l10n.renameChange),
               ),
             ],
           ),

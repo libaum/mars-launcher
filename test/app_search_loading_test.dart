@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
@@ -49,6 +50,8 @@ void main() {
   testWidgets("Shows themed spinner while apps are syncing", (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(brightness: Brightness.light),
         home: Scaffold(
           body: AppSearchFragment(appSearchMode: AppSearchMode.openApp),
@@ -71,6 +74,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(brightness: Brightness.light),
         home: Scaffold(
           body: AppSearchFragment(appSearchMode: AppSearchMode.openApp),

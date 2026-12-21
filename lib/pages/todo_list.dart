@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 
 import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/logic/todo_manager.dart';
@@ -24,8 +25,8 @@ class _TodoListState extends State<TodoList> {
 
   @override
   Widget build(BuildContext context) {
-    const title = "To-Dos";
-    const textDeleteAll = "clear all";
+    final title = context.l10n.todoTitle;
+    final textDeleteAll = context.l10n.todoClearAll;
 
     return GestureDetector(
       onDoubleTap: () {
@@ -44,16 +45,24 @@ class _TodoListState extends State<TodoList> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      title,
-                      textAlign: TextAlign.left,
-                      style: TEXT_STYLE_TODO_TITLE,
+                    /// Shrinks instead of overflowing when a translated
+                    /// title and "clear all" don't fit side by side.
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          title,
+                          textAlign: TextAlign.left,
+                          style: TEXT_STYLE_TODO_TITLE,
+                        ),
+                      ),
                     ),
                   TextButton(
                       onPressed: () {
                         todoManager.clearTodoList();
                       },
-                      child: const Text(textDeleteAll,
+                      child: Text(textDeleteAll,
                         style: TextStyle(
                           fontSize: 14
                         ),
@@ -129,7 +138,7 @@ class _NewTodoTextFieldState extends State<NewTodoTextField> {
             decoration: InputDecoration(
               isDense: true,
               border: InputBorder.none,
-              hintText: "Enter todo",
+              hintText: context.l10n.todoHint,
               hintStyle: TEXT_STYLE_APP_SMALL.copyWith(color: hintColor),
               contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             ),

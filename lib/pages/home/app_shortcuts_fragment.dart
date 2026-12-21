@@ -1,6 +1,7 @@
 /// Shortcut apps fragment in middle of home screen
 
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/logic/app_search_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/logic/shortcut_manager.dart';
@@ -24,9 +25,9 @@ class AppShortcutsFragment extends StatelessWidget {
     appInfo.open();
   }
 
-  String? _placeholderFor(AppInfo app) {
+  String? _placeholderFor(BuildContext context, AppInfo app) {
     if (app.appName != Strings.appNameUninitialized) return null;
-    return Strings.notSet;
+    return context.l10n.notSet;
   }
 
   callbackHandleOnLongPress(BuildContext context, AppInfo appInfo) {
@@ -63,7 +64,7 @@ class AppShortcutsFragment extends StatelessWidget {
                         AppCard(
                           appInfo: visibleApps[i],
                           isShortcutItem: true,
-                          placeholderText: _placeholderFor(visibleApps[i]),
+                          placeholderText: _placeholderFor(context, visibleApps[i]),
                           callbackHandleOnPress: callbackOpenApp,
                           callbackHandleOnLongPress: callbackHandleOnLongPress,
                         ),

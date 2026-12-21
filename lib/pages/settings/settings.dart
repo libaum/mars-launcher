@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/app_search_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
@@ -120,7 +121,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                  child: Text(Strings.settingsTitle, style: TEXT_STYLE_SETTINGS_TITLE),
+                  child: Text(context.l10n.settingsTitle, style: TEXT_STYLE_SETTINGS_TITLE),
                 ),
                 Expanded(
                   child: Padding(
@@ -134,7 +135,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                 onPressed: () {
                                   pushOtherPage(FlightManual());
                                 },
-                                name: Strings.settingsFlightManual,
+                                name: context.l10n.settingsCheatSheet,
                                 showChevron: true),
 
                             /// SET DEFAULT LAUNCHER
@@ -142,15 +143,15 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                 onPressed: () {
                                   settingsManager.openDefaultLauncherSettings();
                                 },
-                                name: Strings.settingsChangeDefaultLauncher),
+                                name: context.l10n.settingsSetDefaultLauncher),
 
                             /// ---- App Shortcuts ----
-                            _sectionHeader(context, Strings.settingsGroupAppShortcuts),
+                            _sectionHeader(context, ' ${context.l10n.settingsSectionAppShortcuts}'),
 
                             buildAppsNumberRow(),
 
                             AppSettingsRow(
-                                name: Strings.settingsSwipeLeft,
+                                name: context.l10n.settingsSwipeLeft,
                                 appNotifier:
                                     appShortcutsManager.swipeLeftAppNotifier,
                                 onPressed: () {
@@ -159,7 +160,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                 }),
 
                             AppSettingsRow(
-                                name: Strings.settingsSwipeRight,
+                                name: context.l10n.settingsSwipeRight,
                                 appNotifier:
                                     appShortcutsManager.swipeRightAppNotifier,
                                 onPressed: () {
@@ -172,7 +173,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                     appShortcutsManager.clockAppNotifier,
                                 widgetEnabledNotifier:
                                     settingsManager.clockWidgetEnabledNotifier,
-                                name: Strings.settingsClockApp),
+                                name: context.l10n.settingsClock),
 
                             buildWeatherAppRow(context),
 
@@ -181,19 +182,19 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                 appShortcutsManager.batteryAppNotifier,
                                 widgetEnabledNotifier: settingsManager
                                     .batteryWidgetEnabledNotifier,
-                                name: Strings.settingsBattery),
+                                name: context.l10n.settingsBattery),
 
                             buildTopRowAppRow(
                                 specialShortcutAppNotifier:
                                     appShortcutsManager.calendarAppNotifier,
                                 widgetEnabledNotifier: settingsManager
                                     .calendarWidgetEnabledNotifier,
-                                name: Strings.settingsCalendarApp),
+                                name: context.l10n.settingsCalendar),
 
 
 
                             /// ---- Appearance ----
-                            _sectionHeader(context, Strings.settingsGroupAppearance),
+                            _sectionHeader(context, ' ${context.l10n.settingsSectionAppearance}'),
 
                             buildFontSizeRow(),
 
@@ -209,7 +210,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                         },
                                       );
                                     },
-                                    name: Strings.settingsColorsBackground,
+                                    name: context.l10n.settingsBackgroundColor,
                                   );
                                 }
                             ),
@@ -226,7 +227,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                         },
                                       );
                                     },
-                                    name: Strings.settingsColorsSearchColor,
+                                    name: context.l10n.settingsSearchColor,
                                     style: TEXT_STYLE_SETTINGS_ITEM.copyWith(color: themeManager.searchTextColor),
                                   );
                                 }
@@ -240,7 +241,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                             //
 
                             /// ---- Other ----
-                            _sectionHeader(context, Strings.settingsGroupOther),
+                            _sectionHeader(context, ' ${context.l10n.settingsSectionOther}'),
 
                             /// KEYBOARD AUTOFOCUS
                             buildKeyboardAutofocusRow(),
@@ -249,21 +250,21 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                                 onPressed: () {
                                   pushOtherPage(HiddenApps());
                                 },
-                                name: Strings.settingsHiddenApps,
+                                name: context.l10n.settingsHiddenApps,
                                 showChevron: true),
 
                             GenericSettingsButton(
                                 onPressed: () {
                                   pushOtherPage(MarsAppsSettings());
                                 },
-                                name: Strings.settingsMarsApps,
+                                name: context.l10n.settingsMarsApps,
                                 showChevron: true),
 
                             GenericSettingsButton(
                                 onPressed: () {
                                   pushOtherPage(Credits());
                                 },
-                                name: Strings.settingsCredits,
+                                name: context.l10n.settingsAbout,
                                 showChevron: true),
                           ]),
                     ),
@@ -309,7 +310,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
 
   Widget buildWeatherAppRow(BuildContext context) {
     return AppSettingsRow(
-        name: Strings.settingsWeatherApp,
+        name: context.l10n.settingsWeather,
         appNotifier: appShortcutsManager.weatherAppNotifier,
         enabledNotifier: settingsManager.weatherWidgetEnabledNotifier,
         onPressed: () {
@@ -331,11 +332,11 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                     return AlertDialog(
                       actionsAlignment: MainAxisAlignment.spaceBetween,
                       title: Text(
-                        "Enable Weather?",
+                        context.l10n.weatherDialogTitle,
                         style: TEXT_STYLE_DIALOG_TITLE,
                       ),
                       content: Text(
-                        "To show the current temperature, your location is sent anonymously to Open-Meteo.\n\nThis data is used only for weather updates and is never tracked or sold.",
+                        context.l10n.weatherDialogBody,
                         style: TEXT_STYLE_DIALOG_BODY.copyWith(
                           color: dialogTextColor,
                         ),
@@ -346,14 +347,14 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                             Navigator.pop(context, false);
                           },
                           style: buttonStyle,
-                          child: const Text('Cancel'),
+                          child: Text(context.l10n.cancel),
                         ),
                         TextButton(
                           onPressed: () {
                             Navigator.pop(context, true);
                           },
                           style: buttonStyle,
-                          child: const Text('Enable'),
+                          child: Text(context.l10n.weatherDialogEnable),
                         ),
                       ],
                     );
@@ -374,8 +375,8 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                   // Permission denied, show info
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Location permission is required for weather updates'),
+                      SnackBar(
+                        content: Text(context.l10n.weatherPermissionRequired),
                         duration: Duration(seconds: 3),
                       ),
                     );
@@ -401,7 +402,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                 settingsManager.setNotifierValueAndSave(
                     settingsManager.numberOfShortcutItemsNotifier);
               },
-              name: Strings.settingsAppNumber),
+              name: context.l10n.settingsAppNumber),
         ),
         ValueListenableBuilder<int>(
             valueListenable: settingsManager.numberOfShortcutItemsNotifier,
@@ -429,7 +430,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
       children: [
         Expanded(
             child: GenericSettingsButton(
-                onPressed: cycle, name: Strings.settingsFontSize)),
+                onPressed: cycle, name: context.l10n.settingsFontSize)),
         ValueListenableBuilder<int>(
             valueListenable: settingsManager.fontScaleLevelNotifier,
             builder: (context, level, child) {
@@ -438,12 +439,17 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                   child: TextButton(
                     onPressed: cycle,
                     child: Center(
-                        child: Text(FONT_SCALE_LABELS[level],
+                        child: Text(_fontSizeLabel(context, level),
                             style: TEXT_STYLE_SETTINGS_TRAILING)),
                   ));
             }),
       ],
     );
+  }
+
+  String _fontSizeLabel(BuildContext context, int level) {
+    final l10n = context.l10n;
+    return [l10n.fontSizeSmall, l10n.fontSizeMedium, l10n.fontSizeLarge][level];
   }
 
   Row buildKeyboardAutofocusRow() {
@@ -455,7 +461,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
                 settingsManager.setNotifierValueAndSave(
                     settingsManager.keyboardAutofocusEnabledNotifier);
               },
-              name: Strings.settingsKeyboardAutofocus),
+              name: context.l10n.settingsKeyboardOnSearch),
         ),
         ShowHideButton(
           notifier: settingsManager.keyboardAutofocusEnabledNotifier,

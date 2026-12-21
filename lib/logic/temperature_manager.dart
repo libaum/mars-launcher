@@ -13,6 +13,7 @@ import 'package:mars_launcher/services/service_locator.dart';
 import 'package:mars_launcher/services/shared_prefs_manager.dart';
 import 'package:mars_launcher/strings.dart';
 import 'package:open_meteo/open_meteo.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 
 /// Owns the temperature shown in the top row.
 ///
@@ -187,7 +188,7 @@ class TemperatureManager {
 
       if (!hasPermission) {
         if (userInitiated && locationService.isPermanentlyDenied) {
-          Fluttertoast.showToast(msg: "Location permission needed — opening app settings");
+          Fluttertoast.showToast(msg: currentL10n.weatherPermissionOpenSettings);
           await appsManager.openAppSettings(PACKAGE_NAME);
         }
         return _couldNotRetrieveNewTemperature("no permission for location.");

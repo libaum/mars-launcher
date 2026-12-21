@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/pages/font_scale.dart';
 import 'package:mars_launcher/pages/home/home.dart';
 import 'package:mars_launcher/services/service_locator.dart';
@@ -53,10 +56,45 @@ class MarsLauncher extends StatelessWidget {
                 theme: themeManager.lightTheme,
                 darkTheme: themeManager.darkTheme,
                 themeMode: themeMode,
-                builder: (context, child) => AppFontScale(child: child!),
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                supportedLocales: AppLocalizations.supportedLocales,
+                localeResolutionCallback: resolveLocale,
+                builder: (context, child) {
+                  /// DateFormat (clock, sunrise) and context-free toasts
+                  /// follow the language the app resolved to.
+                  Intl.defaultLocale = Localizations.localeOf(context).toLanguageTag();
+                  currentL10n = AppLocalizations.of(context);
+                  return AppFontScale(child: child!);
+                },
                 home: homeScreen!);
           })),
       child: const Home(),
     );
   }
+}
+
+/// Picks the app language for the device locale. Traditional Chinese is
+/// matched by script or by region (Taiwan, Hong Kong, Macao), since some
+/// devices report only "zh_TW"; everything else falls back to English.
+Locale resolveLocale(Locale? device, Iterable<Locale> supported) {
+  if (device == null) return const Locale('en');
+  if (device.languageCode == 'zh') {
+    final traditional = device.scriptCode == 'Hant' ||
+        const {'TW', 'HK', 'MO'}.contains(device.countryCode);
+    final wanted = traditional
+        ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
+        : const Locale('zh');
+    if (supported.contains(wanted)) return wanted;
+  }
+  for (final locale in supported) {
+    if (locale.languageCode == device.languageCode && locale.scriptCode == null) {
+      return locale;
+    }
+  }
+  return const Locale('en');
 }

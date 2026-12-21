@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/utils.dart';
 import 'package:mars_launcher/strings.dart';
@@ -156,7 +157,7 @@ class AppSettingsRow extends StatelessWidget {
                         final isSet =
                             appInfo.appName != Strings.appNameUninitialized;
                         return Text(
-                          isSet ? appInfo.displayName : Strings.notSet,
+                          isSet ? appInfo.displayName : context.l10n.notSet,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

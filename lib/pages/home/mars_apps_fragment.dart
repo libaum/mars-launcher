@@ -3,6 +3,7 @@
 /// Play Store.
 
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/data/mars_apps.dart';
@@ -163,8 +164,8 @@ class _MarsAppCard extends StatelessWidget {
 
             /// Private apps have no store listing to point to.
             if (!installed && !app.private)
-              const Text(
-                "play store ↗",
+              Text(
+                context.l10n.marsAppsPlayStore,
                 style: TextStyle(
                     fontSize: 13, fontWeight: FontWeight.w300, color: _GRAY),
               ),

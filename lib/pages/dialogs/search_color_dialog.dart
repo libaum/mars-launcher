@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
@@ -66,7 +67,7 @@ class _SearchColorDialogState extends State<SearchColorDialog> {
       },
       child: AlertDialog(
         backgroundColor: _dialogBackground,
-        title: Text('Search color', style: TEXT_STYLE_DIALOG_TITLE.copyWith(color: _selectedColor)),
+        title: Text(context.l10n.settingsSearchColor, style: TEXT_STYLE_DIALOG_TITLE.copyWith(color: _selectedColor)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -141,7 +142,7 @@ class _SearchColorDialogState extends State<SearchColorDialog> {
                       _apply(COLOR_ACCENT);
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Reset'),
+                    child: Text(context.l10n.reset),
                   ),
                   TextButton(
                     style: getDialogButtonStyle(widget.isDark).copyWith(
@@ -151,7 +152,7 @@ class _SearchColorDialogState extends State<SearchColorDialog> {
                       _confirmed = true;
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Done'),
+                    child: Text(context.l10n.done),
                   ),
                 ],
               ),
