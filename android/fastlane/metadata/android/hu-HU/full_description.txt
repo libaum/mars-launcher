@@ -1,0 +1,12 @@
+Minimalista launcher, amely letisztultabbá és gyorsabbá teszi a kezdőképernyődet. Nincs útvesztő ikonrács, nincs semmi, ami elvonná a figyelmed. Csak az a néhány dolog, amit valóban használsz, gyors gesztusokkal elérhető.
+
+- Húzd felfelé, és kezdj el gépelni: az alkalmazás megnyílik, amint egyértelmű, melyiket keresed, külön koppintás nélkül
+- Szöveges parancsikonok: koppints a megnyitáshoz, tartsd lenyomva az alkalmazás cseréjéhez; legfeljebb hét alkalmazáshoz
+- Húzz balra vagy jobbra, és máris eléred a másik két parancsikont
+- Az óra, az időjárás, a naptár és az akkumulátor töltöttsége egy pillantásra. Tartsd lenyomva az órát az ébresztő beállításához, a naptárt a teendőlista megnyitásához, az időjárást pedig a napkelte és napnyugta idejének megtekintéséhez
+- Sötét és világos téma, ízlésed szerinti színekkel
+- Nincs benne reklám, nem követ, és adatot sem gyűjt. Soha.
+
+Azt a launchert készítettem el, ami nekem hiányzott. Nem akartam butatelefonra váltani, de szerettem volna, ha a saját telefonom is ilyen egyszerű érzést nyújt. Azóta minden nap használom, és apránként a mindennapjaimhoz igazítottam. Húzz lefelé, és megtalálod a Mars-család többi eszközét is: ugyanaz az elv, egy eszköz egyszerre, egyetlen húzásnyira.
+
+Mars — Minimalist And Really Simple. Egyre bővülő család egyszerű, nyugodt eszközökkel, egy közös céllal: mindegyik oldjon meg jól egy problémát, anélkül, hogy elvonná a figyelmed. Nincs reklám, követés, semmi, ami a képernyőhöz láncolna. Egyetlen fejlesztő készíti, meggyőződésből — eszközök, amelyek neked dolgoznak, nem ellened.

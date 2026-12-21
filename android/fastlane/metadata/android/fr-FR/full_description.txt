@@ -1,0 +1,12 @@
+Un lanceur minimaliste pour garder un écran d'accueil simple et rapide. Pas de grille d'icônes où l'on se perd, rien qui détourne l'attention. Juste les quelques applis que vous utilisez vraiment, accessibles en quelques gestes.
+
+- Glissez vers le haut et saisissez votre recherche : l'appli s'ouvre dès qu'elle est la seule à correspondre, sans appui supplémentaire
+- Raccourcis textuels : appui pour ouvrir, appui long pour changer l'appli associée, jusqu'à sept applis
+- Glissez à gauche ou à droite pour accéder aussitôt à deux raccourcis supplémentaires
+- Horloge, météo, calendrier et batterie en un coup d'œil. Un appui long sur l'horloge permet de régler un réveil, sur le calendrier d'ouvrir une liste de tâches, sur la météo de voir les heures de lever et de coucher du soleil.
+- Mode sombre ou clair, couleurs au choix
+- Pas de publicité, pas de suivi, pas de collecte de données. Jamais.
+
+J'ai créé le lanceur qui me manquait. Je ne pouvais pas me résoudre à passer à un téléphone minimaliste, mais je voulais retrouver cette simplicité sur le mien. Depuis, je l'utilise tous les jours et je l'ai peu à peu adapté à mon quotidien. Glissez vers le bas pour découvrir aussi les autres applis Mars : même idée, un outil à la fois, accessibles d'un simple geste.
+
+Mars — Minimalist And Really Simple. Une famille grandissante de petits outils sobres, conçus autour d'une idée : résoudre un problème efficacement, sans jamais chercher à capter votre attention. Pas de publicité, pas de suivi, rien de conçu pour vous rendre accro. Des outils créés par une seule personne, par conviction : des outils qui travaillent pour vous, pas contre vous.

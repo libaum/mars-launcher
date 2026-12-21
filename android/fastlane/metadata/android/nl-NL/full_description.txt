@@ -1,0 +1,12 @@
+Een minimalistische launcher voor een rustig en snel startscherm. Geen raster vol app-iconen waarin je verdwaalt, geen afleiding die om je aandacht vraagt. Alleen de paar dingen die je echt gebruikt, snel bereikbaar met gebaren.
+
+- Veeg omhoog en typ: de app opent zodra er nog maar één app bij je zoekopdracht past, zonder extra tik
+- Tekstsnelkoppelingen: tik om te openen, houd lang ingedrukt om een andere app toe te wijzen; tot zeven apps
+- Veeg naar links of rechts voor twee extra snelkoppelingen, direct bij de hand
+- Klok, weer, agenda en batterij in één oogopslag. Houd de klok lang ingedrukt voor een wekker, de agenda voor een takenlijst en het weer voor zonsopkomst en zonsondergang
+- Donkere en lichte modus, kleuren naar wens
+- Geen advertenties, tracking of gegevensverzameling. Nooit.
+
+Ik heb de launcher gemaakt die ik zelf miste. Overstappen op een simpele telefoon was voor mij geen optie, maar ik wilde wel dat mijn telefoon zo aanvoelde. Sindsdien gebruik ik hem elke dag en heb ik hem steeds verder aangepast aan mijn dagelijks leven. Veeg omlaag om ook de rest van de Mars-familie te zien: hetzelfde idee, steeds één tool erbij, met één veeg te vinden.
+
+Mars — Minimalist And Really Simple. Een groeiende familie van kleine, rustige tools met één uitgangspunt: één probleem goed oplossen, zonder om je aandacht te vragen. Geen advertenties, geen tracking en niets dat je aan je scherm gekluisterd houdt. Gemaakt door één persoon, vanuit de overtuiging dat tools voor je moeten werken, niet tegen je.

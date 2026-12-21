@@ -1,0 +1,12 @@
+Mars là một launcher tối giản giúp màn hình chính gọn gàng và phản hồi nhanh. Không phải tìm ứng dụng giữa một màn hình đầy biểu tượng, không có những thứ gây xao nhãng. Chỉ những gì bạn thực sự dùng, mở nhanh bằng vài thao tác vuốt.
+
+- Vuốt lên và nhập: ứng dụng mở ngay khi chỉ còn một kết quả phù hợp, không cần nhấn thêm
+- Lối tắt bằng chữ: nhấn để mở, nhấn giữ để gán lại, tối đa bảy ứng dụng
+- Vuốt sang trái hoặc phải để mở nhanh hai lối tắt khác
+- Xem nhanh đồng hồ, thời tiết, lịch và pin. Nhấn giữ đồng hồ để đặt báo thức, lịch để xem danh sách việc cần làm, thời tiết để xem giờ mặt trời mọc và lặn.
+- Chế độ tối và sáng, màu sắc tùy thích
+- Không quảng cáo, không theo dõi, không thu thập dữ liệu. Không bao giờ.
+
+Tôi tự làm launcher này vì chưa tìm được cái nào đúng ý. Tôi không thể chuyển sang dùng điện thoại phổ thông, nhưng vẫn muốn điện thoại của mình đơn giản như thế. Từ đó đến nay, tôi dùng nó mỗi ngày và dần chỉnh sửa cho phù hợp với nhu cầu thực tế. Các công cụ khác của Mars cũng được làm dần theo cùng một ý tưởng. Bạn chỉ cần vuốt xuống là thấy.
+
+Mars — Minimalist And Really Simple. Một bộ công cụ nhỏ, đơn giản đang dần được mở rộng, cùng dựa trên một ý tưởng: giải quyết tốt một vấn đề và không bao giờ giành giật sự chú ý của bạn. Không quảng cáo, không theo dõi, không có gì được thiết kế để khiến bạn dùng mãi. Do một người làm ra, vì tin rằng công cụ nên phục vụ bạn — chứ không tìm cách điều khiển bạn.

@@ -1,0 +1,12 @@
+En minimalistisk launcher, der gør startskærmen rolig og hurtig. Intet virvar af ikoner at fare vild i, ingen støj, der kæmper om din opmærksomhed. Kun de få ting, du faktisk bruger, lige ved hånden med et par hurtige stryg.
+
+- Stryg op, og skriv: Appen åbner, så snart søgningen kun giver ét resultat – uden et ekstra tryk
+- Tekstbaserede genveje: Tryk for at åbne, hold fingeren på en genvej for at tilknytte en anden app. Op til syv apps
+- Stryg til venstre eller højre for at få adgang til to ekstra genveje med det samme
+- Se ur, vejr, kalender og batteri med et enkelt blik. Hold fingeren på uret for hurtigt at indstille en alarm, på kalenderen for at se en to-do-liste og på vejret for solopgang og solnedgang.
+- Mørk og lys tilstand, farver efter din smag
+- Ingen reklamer, ingen sporing, ingen dataindsamling. Aldrig.
+
+Jeg byggede den launcher, jeg selv havde brug for. Jeg kunne ikke skifte til en dumbphone, men jeg ville gerne have, at min telefon føltes sådan. Jeg har brugt den hver dag lige siden og efterhånden tilpasset den til min hverdag. Stryg ned, så finder du også resten af Mars-familien: den samme idé, ét værktøj ad gangen, kun et stryg væk.
+
+Mars — Minimalist And Really Simple. En voksende familie af små, rolige værktøjer, der bygger på én idé: at løse ét problem godt uden at kæmpe om din opmærksomhed. Ingen reklamer, ingen sporing, intet, der prøver at holde dig fast. Jeg laver dem alene, fordi jeg tror på værktøjer, der arbejder for dig – ikke prøver at styre dig.

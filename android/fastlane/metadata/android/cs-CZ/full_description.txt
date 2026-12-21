@@ -1,0 +1,12 @@
+Minimalistický launcher pro přehlednou a rychlou plochu. Žádná mřížka ikon, ve které se ztratíte, ani zbytečné rozptylování. Jen pár věcí, které opravdu používáte, na dosah několika rychlých gest.
+
+- Přejeďte nahoru a začněte psát: aplikace se otevře, jakmile zbývá jediný výsledek, bez dalšího klepnutí
+- Až sedm textových zástupců: klepnutím aplikaci otevřete, podržením přiřadíte jinou
+- Přejeďte doleva nebo doprava a hned máte po ruce dva další zástupce
+- Hodiny, počasí, kalendář a baterie na první pohled. Podržením hodin rychle nastavíte budík, podržením kalendáře zobrazíte seznam úkolů a podržením počasí časy východu a západu slunce
+- Tmavý a světlý režim, barvy podle vašeho vkusu
+- Žádné reklamy, sledování ani sběr dat. Nikdy.
+
+Vytvořil jsem launcher, který mi chyběl. Na tlačítkový telefon jsem přejít nemohl, ale chtěl jsem, aby můj telefon působil stejně jednoduše. Od té doby ho používám každý den a postupně si ho upravuji podle svých potřeb. Přejetím dolů najdete i další nástroje z rodiny Mars. Postupně přibývají, všechny se stejnou myšlenkou a na dosah jediného přejetí.
+
+Mars — Minimalist And Really Simple. Rodina malých, nenápadných nástrojů, která se postupně rozrůstá. Všechny spojuje jedna myšlenka: dobře vyřešit jeden problém a nikdy nebojovat o vaši pozornost. Žádné reklamy, sledování ani nic, co by vás mělo držet u obrazovky. Vytvořil je jeden člověk, protože tomuhle přístupu věří. Mají vám pomáhat, ne s vámi manipulovat.

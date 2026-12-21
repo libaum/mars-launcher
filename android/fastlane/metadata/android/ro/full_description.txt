@@ -1,0 +1,12 @@
+Un launcher minimalist, cu un ecran de pornire aerisit și rapid. Fără grilă de pictograme în care să vă pierdeți și fără nimic care să vă distragă atenția. Doar lucrurile pe care le folosiți cu adevărat, la îndemână prin gesturi rapide.
+
+- Glisați în sus și tastați: aplicația se deschide de îndată ce rămâne un singur rezultat, fără să mai fie nevoie de o atingere
+- Comenzi rapide cu text: atingeți pentru a deschide, atingeți lung pentru a schimba aplicația asociată; puteți configura până la șapte aplicații
+- Glisați la stânga sau la dreapta pentru încă două comenzi rapide, la îndemână imediat
+- Ceas, vreme, calendar și baterie dintr-o privire. Atingeți lung ceasul pentru a seta rapid o alarmă, calendarul pentru o listă de sarcini, iar informațiile meteo pentru orele răsăritului și apusului
+- Temă întunecată și temă deschisă, cu culori pe gustul dumneavoastră
+- Fără reclame, urmărire sau colectare de date. Niciodată.
+
+Mi-am făcut launcherul care îmi lipsea. Nu puteam renunța la smartphone și să trec la un telefon simplu, dar voiam ca telefonul meu să fie la fel de simplu. Îl folosesc în fiecare zi de atunci și l-am adaptat treptat la viața de zi cu zi. Glisați în jos ca să descoperiți și restul familiei Mars: aceeași idee, câte un instrument pe rând, la o singură glisare distanță.
+
+Mars — Minimalist And Really Simple. O familie de aplicații simple și discrete, care crește treptat în jurul unei singure idei: să rezolve bine câte o problemă, fără să vă ceară mereu atenția. Fără reclame, fără urmărire, nimic făcut să vă țină cu ochii în ecran. Dezvoltate de un singur om, din convingere — instrumente care vă ajută, nu vă manipulează.

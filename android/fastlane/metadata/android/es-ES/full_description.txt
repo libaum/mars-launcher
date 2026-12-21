@@ -1,0 +1,12 @@
+Un launcher minimalista para tener una pantalla de inicio despejada y ágil. Sin cuadrículas de iconos en las que perderte ni ruido que compita por tu atención. Solo lo que usas de verdad, a mano con gestos rápidos.
+
+- Desliza hacia arriba y escribe: la app se abre cuando ya no hay duda de cuál buscas, sin tener que tocarla otra vez
+- Accesos directos de texto: toca para abrir, mantén pulsado para cambiar la app asignada. Hasta siete apps
+- Desliza a la izquierda o a la derecha para acceder al instante a otros dos accesos directos
+- Reloj, tiempo, calendario y batería de un vistazo. Mantén pulsado el reloj para poner una alarma, el calendario para ver una lista de tareas y el tiempo para consultar el amanecer y el atardecer.
+- Tema oscuro y claro, con colores a tu gusto
+- Sin anuncios, seguimiento ni recopilación de datos. Nunca.
+
+Creé el launcher que me hacía falta. No podía pasarme a un teléfono básico, pero quería que el mío fuera igual de sencillo. Desde entonces lo uso a diario y lo he ido adaptando a mi día a día. Desliza hacia abajo y encontrarás el resto de la familia de Mars: la misma idea, una herramienta a la vez, a un deslizamiento de distancia.
+
+Mars — Minimalist And Really Simple. Una familia cada vez más grande de herramientas sencillas y sin distracciones, con una misma idea: resolver bien un problema sin competir nunca por tu atención. Sin anuncios, sin seguimiento ni nada pensado para engancharte. Hecho por una sola persona, con una convicción: crear herramientas a tu servicio, no en tu contra.

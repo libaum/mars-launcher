@@ -1,0 +1,12 @@
+Launcher minimalis yang membuat layar utama terasa lebih tenang dan cepat. Tak ada deretan ikon yang bikin bingung atau gangguan yang merebut perhatian. Hanya hal-hal yang memang Anda gunakan, mudah diakses lewat gestur singkat.
+
+- Geser ke atas lalu ketik: aplikasi langsung terbuka begitu hasil pencarian tinggal satu, tanpa perlu mengetuk lagi
+- Pintasan teks: ketuk untuk membuka, tekan lama untuk memilih aplikasi lain, hingga tujuh aplikasi
+- Geser ke kiri atau kanan untuk dua pintasan tambahan yang langsung bisa digunakan
+- Jam, cuaca, kalender, dan baterai sekilas terlihat. Tekan lama jam untuk mengatur alarm, kalender untuk melihat daftar tugas, atau cuaca untuk melihat waktu matahari terbit dan terbenam.
+- Mode gelap dan terang, dengan warna sesuai selera
+- Tanpa iklan, pelacakan, atau pengumpulan data. Sama sekali.
+
+Saya membuat launcher yang selama ini saya cari. Saya tidak ingin beralih ke ponsel sederhana, tetapi ingin ponsel saya terasa sesederhana itu. Sejak itu, saya menggunakannya setiap hari dan perlahan menyesuaikannya dengan kebutuhan sehari-hari. Geser ke bawah untuk melihat aplikasi lain dari keluarga Mars—gagasan yang sama, satu alat demi satu, cukup dengan sekali geser.
+
+Mars — Minimalist And Really Simple. Keluarga aplikasi sederhana yang terus bertambah, dengan satu gagasan: menyelesaikan satu masalah dengan baik tanpa merebut perhatian Anda. Tanpa iklan, pelacakan, atau hal yang dirancang agar Anda terus terpaku. Dibuat oleh satu orang karena saya percaya alat seharusnya membantu Anda, bukan menghalangi.

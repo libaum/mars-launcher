@@ -1,0 +1,12 @@
+En minimalistisk launcher som gjør startskjermen rolig og rask. Ingen rutenett av ikoner å gå seg vill i, ingen støy som krever oppmerksomheten din. Bare det du faktisk bruker, et par raske bevegelser unna.
+
+- Sveip opp og skriv: appen åpnes så snart søket gir ett entydig treff, uten ekstra trykk
+- Tekstbaserte appsnarveier: trykk for å åpne, trykk og hold for å velge en annen app, opptil sju apper
+- Sveip til venstre eller høyre for to ekstra appsnarveier som er klare med én gang
+- Klokke, vær, kalender og batteri med ett blikk. Trykk og hold på klokken for å stille inn en alarm, på kalenderen for å se en oppgaveliste og på været for å se soloppgang og solnedgang
+- Mørkt og lyst tema, med farger du liker
+- Ingen annonser, ingen sporing, ingen datainnsamling. Aldri.
+
+Jeg laget launcheren jeg savnet. Å bytte til en enkel mobil var ikke aktuelt for meg, men jeg ville at mobilen min skulle føles sånn. Jeg har brukt den hver dag siden og gradvis tilpasset den til hverdagen min. Sveip ned, så finner du resten av Mars-familien også – samme idé, ett verktøy om gangen, ett sveip unna.
+
+Mars — Minimalist And Really Simple. En voksende familie av små, rolige verktøy med én idé i bunn: å løse ett problem godt og aldri kjempe om oppmerksomheten din. Ingen annonser, ingen sporing og ingenting som er laget for å holde deg hektet. Laget av én person, fordi jeg tror på verktøy som jobber for deg, ikke bruker deg.

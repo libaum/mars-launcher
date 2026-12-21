@@ -1,0 +1,12 @@
+Ana ekranınızı sakin ve hızlı tutan minimalist bir launcher. Kaybolacağınız ikonlarla dolu bir düzen yok, dikkatinizi çekmeye çalışan bir kalabalık da yok. Yalnızca gerçekten kullandığınız birkaç şey, birkaç hızlı hareketle elinizin altında.
+
+- Yukarı kaydırıp yazın: eşleşen tek bir uygulama kaldığında açılır; ayrıca dokunmanız gerekmez
+- Metin tabanlı kısayollar: açmak için dokunun, yeniden atamak için basılı tutun; yedi uygulamaya kadar
+- İki kısayola daha anında erişmek için sola veya sağa kaydırın
+- Saat, hava durumu, takvim ve pil bilgisi tek bakışta. Saati basılı tutarak hızlıca alarm kurun; takvimi basılı tutarak yapılacaklar listesini, hava durumunu basılı tutarak gün doğumu ve gün batımı saatlerini görün
+- Koyu ve açık tema seçenekleri; zevkinize göre renkler
+- Reklam yok, takip yok, veri toplama yok. Hiçbir zaman.
+
+İhtiyacım olan launcher'ı kendim yaptım. Tuşlu telefona geçemezdim ama kullandığım telefonun da öyle hissettirmesini istiyordum. O zamandan beri her gün kullanıyorum; günlük hayatıma uyacak şekilde yavaş yavaş şekillendiriyorum. Aşağı kaydırınca Mars ailesinin diğer araçlarını da bulabilirsiniz. Hepsi aynı fikre dayanıyor; her seferinde bir araç, tek bir kaydırmayla elinizin altında.
+
+Mars — Minimalist And Really Simple. Tek bir fikir etrafında büyüyen küçük ve sakin araçlardan oluşan bir aile: bir sorunu iyi çözmek ve dikkatinizi çekmeye asla çalışmamak. Reklam yok, takip yok, sizi ekran başında tutmak için tasarlanmış hiçbir şey yok. Tek kişinin, bu fikre inandığı için yaptığı araçlar — sizin için çalışan, sizi kullanmayan araçlar.

@@ -1,0 +1,12 @@
+Mars on minimalistinen launcher, joka pitää aloitusnäytön selkeänä ja nopeana. Ei sekavaa kuvakeruudukkoa eikä muuta huomiosi vievää hälyä. Vain ne muutamat asiat, joita oikeasti käytät, nopeasti eleillä esiin.
+
+- Pyyhkäise ylös ja kirjoita: sovellus avautuu heti, kun haulla löytyy vain yksi sovellus. Erillistä napautusta ei tarvita.
+- Tekstipohjaiset pikakuvakkeet: avaa sovellus napauttamalla ja vaihda se toiseen painamalla pitkään. Pikakuvakkeita voi olla enintään seitsemälle sovellukselle.
+- Pyyhkäise vasemmalle tai oikealle, niin saat kaksi muuta pikakuvaketta heti käyttöön.
+- Kello, sää, kalenteri ja akku yhdellä silmäyksellä. Paina pitkään kelloa, niin voit asettaa herätyksen; kalenteria, niin näet tehtävälistan; säätä, niin näet auringonnousun ja -laskun.
+- Tumma ja vaalea tila sekä värit oman makusi mukaan.
+- Ei mainoksia, seurantaa eikä tiedonkeruuta. Ei koskaan.
+
+Tein launcherin, jota itse kaipasin. En halunnut luopua älypuhelimesta, mutta halusin sen tuntuvan yhtä yksinkertaiselta. Olen käyttänyt Marsia siitä lähtien joka päivä ja muokannut sitä vähitellen omaan arkeeni sopivaksi. Pyyhkäise alas, niin löydät myös muut Mars-sovellukset. Sama ajatus: yksi työkalu kerrallaan, yhden pyyhkäisyn päässä.
+
+Mars — Minimalist And Really Simple. Pieniä, rauhallisia työkaluja syntyy lisää yhden ajatuksen ympärille: ratkaistaan yksi ongelma kunnolla eikä kilpailla huomiostasi. Ei mainoksia, ei seurantaa eikä mitään, mikä yrittää koukuttaa. Yhden ihmisen tekemiä, koska uskon tähän: työkaluja, jotka tekevät työtä sinun hyväksesi, eivät sinua vastaan.

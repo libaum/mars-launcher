@@ -1,0 +1,12 @@
+Minimalistyczny launcher, dzięki któremu ekran główny działa szybko i nie rozprasza. Bez siatki ikon, w której łatwo się pogubić, i bez zbędnych bodźców. Tylko to, czego naprawdę używasz — dostępne za pomocą kilku szybkich gestów.
+
+- Przesuń palcem w górę i wpisz nazwę: aplikacja otworzy się, gdy wyszukiwanie wskaże tylko jeden wynik — bez dodatkowego dotknięcia
+- Skróty tekstowe: dotknij, aby otworzyć, przytrzymaj, aby zmienić przypisaną aplikację; do siedmiu aplikacji
+- Przesuń palcem w lewo lub w prawo, aby uzyskać szybki dostęp do dwóch kolejnych skrótów
+- Zegar, pogoda, kalendarz i stan baterii w jednym miejscu. Przytrzymaj zegar, aby ustawić alarm, kalendarz, aby wyświetlić listę zadań, a pogodę, aby sprawdzić godziny wschodu i zachodu słońca.
+- Tryb ciemny i jasny, kolory do wyboru
+- Bez reklam, śledzenia ani zbierania danych. Nigdy.
+
+Zrobiłem launcher, którego sam potrzebowałem. Nie mogłem zrezygnować ze smartfona, ale chciałem, żeby był równie prosty. Od tamtej pory używam go codziennie i stopniowo dostosowuję do codziennych potrzeb. Przesuń palcem w dół, aby zobaczyć pozostałe narzędzia Mars — ta sama idea, kolejne narzędzia, dostępne jednym przesunięciem.
+
+Mars — Minimalist And Really Simple. Rosnąca rodzina niewielkich, prostych narzędzi opartych na jednej idei: dobrze rozwiązać jeden problem i nie zabiegać o twoją uwagę. Bez reklam, śledzenia ani niczego, co ma cię wciągnąć. Tworzy je jedna osoba z przekonania — to narzędzia, które mają ci pomagać, a nie przeszkadzać.
