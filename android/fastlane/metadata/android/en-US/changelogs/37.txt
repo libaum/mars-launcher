@@ -1,0 +1,3 @@
+- Now in 26 languages, from German to Japanese. The app follows your phone's language; on Android 13 and later you can also pick one just for this app.
+- Mars apps no longer flash grey when you swipe down
+- Updated dependencies

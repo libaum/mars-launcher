@@ -1,0 +1,3 @@
+- Jetzt in 26 Sprachen, von Deutsch bis Japanisch. Die App folgt der Sprache deines Handys; ab Android 13 kannst du auch nur für diese App eine eigene wählen.
+- Mars-Apps blinken beim Wischen nach unten nicht mehr grau auf
+- Aktualisierte Abhängigkeiten
