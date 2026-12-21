@@ -1,0 +1,1 @@
+- Die genaue Standortberechtigung entfällt: Wetter und Sonnenzeiten brauchen nur deinen ungefähren Standort

@@ -1,0 +1,1 @@
+- Removed the precise-location permission: weather and sunrise/sunset only need your approximate location
