@@ -82,12 +82,12 @@ class TopRow extends StatelessWidget {
   }
 }
 
-void openCreateAlarmDialog(context, isDarkMode) async {
+void openCreateAlarmDialog(context, isDarkMode, {TimeOfDay? initialTime}) async {
   final themeManager = getIt<ThemeManager>();
 
   var time = await showTimePicker(
     context: context,
-    initialTime: TimeOfDay.now(),
+    initialTime: initialTime ?? TimeOfDay.now(),
     helpText: AppLocalizations.of(context).alarmDialogTitle,
     builder: (context, child) {
       return Theme(

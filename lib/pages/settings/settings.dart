@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/app_search_manager.dart';
+import 'package:mars_launcher/logic/apps_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/logic/shortcut_manager.dart';
 import 'package:mars_launcher/pages/settings/about.dart';
@@ -32,7 +34,7 @@ class Settings extends StatefulWidget {
   State<Settings> createState() => _SettingsState();
 }
 
-class _SettingsState extends State<Settings> with WidgetsBindingObserver {
+class _SettingsState extends State<Settings> {
   final appShortcutsManager = getIt<AppShortcutsManager>();
   final themeManager = getIt<ThemeManager>();
   final permissionService = getIt<PermissionService>();
@@ -41,18 +43,6 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
 
   //bool isDarkMode = true; //isThemeDark(context);
   //final buttonStyle = getDialogButtonStyle(isDarkMode);
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
 
   void pushAppSearch(ValueNotifierWithKey<AppInfo> specialAppNotifier) {
     Navigator.push(
@@ -91,10 +81,7 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: () {
-        themeManager.toggleTheme();
-      },
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(
@@ -363,7 +350,14 @@ class _SettingsState extends State<Settings> with WidgetsBindingObserver {
               if (accepted == true) {
                 // Request location permission
                 final locationService = LocationService();
-                final bool permissionGranted = await locationService.checkPermission();
+                /// The system dialog pauses the launcher; keep this page open.
+                final appsManager = getIt<AppsManager>()..suppressLifecycleReset = true;
+                final bool permissionGranted;
+                try {
+                  permissionGranted = await locationService.checkPermission();
+                } finally {
+                  appsManager.suppressLifecycleReset = false;
+                }
 
                 if (permissionGranted) {
                   // Permission granted, enable weather widget

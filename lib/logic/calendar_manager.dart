@@ -8,42 +8,35 @@ import 'package:mars_launcher/services/service_locator.dart';
 import 'package:mars_launcher/strings.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-const INDEX_TO_WEEKDAY = {
-  1: 'Monday',
-  2: 'Tuesday',
-  3: 'Wednesday',
-  4: 'Thursday',
-  5: 'Friday',
-  6: 'Saturday',
-  7: 'Sunday',
-};
+/// The next event worth showing today, as "title (HH:mm)" or just the title
+/// for an all-day event; [Strings.textCalendarEmpty] if there is none.
+String describeNextEvent(List<Event> events, DateTime now) {
+  final today = events.where((e) => e.start != null && (e.allDay != true || _coversDay(e, now))).toList()
+    ..sort((a, b) => a.start!.compareTo(b.start!));
+  if (today.isEmpty) return Strings.textCalendarEmpty;
 
-const INDEX_TO_MONTH = {
-  1: 'January',
-  2: 'February',
-  3: 'March',
-  4: 'April',
-  5: 'May',
-  6: 'June',
-  7: 'July',
-  8: 'August',
-  9: 'September',
-  10: 'October',
-  11: 'November',
-  12: 'December',
-};
+  /// An all-day event only shows while no timed one is left.
+  final next = today.firstWhere((e) => e.allDay != true, orElse: () => today.first);
+  final title = next.title ?? "";
+  if (next.allDay == true) return title;
 
-String getPostfixForDayIndex(index) {
-  switch (index) {
-    case 1:
-      return "st";
-    case 2:
-      return "nd";
-    default:
-      return "th";
-  }
+  /// The plugin hands out times in the zone the event was created in; a call
+  /// planned in New York has to read in the time of this phone.
+  final start = DateTime.fromMillisecondsSinceEpoch(next.start!.millisecondsSinceEpoch);
+  final time = "${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}";
+  return "$title ($time)";
 }
 
+/// All-day events run from midnight to midnight UTC, so the query for the rest
+/// of the local day also returns a neighbouring day's: tomorrow's in the
+/// Americas, yesterday's just after midnight in Europe. Compare plain dates.
+bool _coversDay(Event event, DateTime day) {
+  DateTime date(DateTime d) => DateTime.utc(d.year, d.month, d.day);
+  final start = date(event.start!);
+  final end = event.end == null ? start : date(event.end!);
+  final wanted = date(day);
+  return !start.isAfter(wanted) && !(end.isBefore(start) ? start : end).isBefore(wanted);
+}
 
 class CalenderManager {
   final eventNotifier = ValueNotifier(Strings.textCalendarEmpty);
@@ -51,17 +44,29 @@ class CalenderManager {
   final permissionService = getIt<PermissionService>();
   var _calendars = <Calendar>[];
   var _lastUpdatedCalendars = DateTime.now();
-  late Timer timer;
-  var currentDate = "";
+  Timer? _timer;
+  late final AppLifecycleListener _lifecycle;
 
   CalenderManager() {
-    updateEvents();
-    timer = Timer.periodic(Duration(minutes: 1), (timer) => updateEvents());
+    _start();
+
+    /// Only query while the launcher is visible, and right away on return:
+    /// a query per calendar every minute behind other apps is wasted battery.
+    _lifecycle = AppLifecycleListener(onResume: _start, onPause: _stop);
+
     /// Fast-path refresh when permission flips to granted (initial install or
     /// re-grant after revoke). Without this the user would wait up to 1min for
     /// the next timer tick.
     permissionService.permissionCalendarGranted.addListener(_onPermissionChanged);
   }
+
+  void _start() {
+    _timer?.cancel();
+    updateEvents();
+    _timer = Timer.periodic(const Duration(minutes: 1), (_) => updateEvents());
+  }
+
+  void _stop() => _timer?.cancel();
 
   void _onPermissionChanged() {
     if (permissionService.permissionCalendarGranted.value) {
@@ -80,12 +85,10 @@ class CalenderManager {
     DateTime now = DateTime.now();
     if (now.compareTo(_lastUpdatedCalendars) >= 0) {
       await _retrieveCalendars();
-      _lastUpdatedCalendars = now.add(Duration(days: 7));
+
+      /// Nothing found may just be a failed read: ask again next time.
+      if (_calendars.isNotEmpty) _lastUpdatedCalendars = now.add(const Duration(days: 7));
     }
-
-
-    currentDate = "${INDEX_TO_WEEKDAY[now.weekday]},  ${now.day}${getPostfixForDayIndex(now.day)} ${INDEX_TO_MONTH[now.month]?.substring(0,3)}";
-    // var event = "$currentDate\n${await _retrieveCalendarEvents()}";
 
     eventNotifier.value = await _retrieveCalendarEvents();
   }
@@ -122,29 +125,12 @@ class CalenderManager {
           calendar.id, RetrieveEventsParams(startDate: now, endDate: midnight))),
     );
     final List<Event> events = results.expand((r) => r.data ?? <Event>[]).toList();
-    String newNextEvent = Strings.textCalendarEmpty;
-    events.removeWhere((e) => e.start == null);
-    if (events.isNotEmpty) {
-      events.sort((a, b) => a.start!.compareTo(b.start!));
-      if (events.length > 1 && events.any((element) => element.allDay != true)) {
-        events.removeWhere((element) => element.allDay == true);
-      }
-
-      var nextEvent = events.first;
-      final title = nextEvent.title ?? "";
-      if (nextEvent.allDay == true) {
-        newNextEvent = title;
-      } else {
-        final start = nextEvent.start!;
-        String startTime =
-            "${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}";
-        newNextEvent = "$title ($startTime)";
-      }
-    }
-    return newNextEvent;
+    return describeNextEvent(events, now);
   }
 
-  void stopTimer() {
-    timer.cancel();
+  void dispose() {
+    _stop();
+    _lifecycle.dispose();
+    permissionService.permissionCalendarGranted.removeListener(_onPermissionChanged);
   }
 }

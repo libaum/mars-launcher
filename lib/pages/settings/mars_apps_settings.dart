@@ -5,6 +5,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/data/mars_apps.dart';
@@ -13,12 +14,10 @@ import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/logic/utils.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
-import 'package:mars_launcher/theme/theme_manager.dart';
 
 class MarsAppsSettings extends StatelessWidget {
   MarsAppsSettings({Key? key}) : super(key: key);
 
-  final themeManager = getIt<ThemeManager>();
   final settingsManager = getIt<SettingsManager>();
   final appsManager = getIt<AppsManager>();
 
@@ -60,10 +59,7 @@ class MarsAppsSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: () {
-        themeManager.toggleTheme();
-      },
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(

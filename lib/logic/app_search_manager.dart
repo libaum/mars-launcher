@@ -35,8 +35,9 @@ class AppSearchManager {
     filteredAppsNotifier = ValueNotifier(getFilteredApps());
 
     appsManager.appsNotifier.addListener(() {
-      final currentPackageNames = appsManager.appsNotifier.value.map((a) => a.packageName).toSet();
-      memorizedAppCards.removeWhere((appInfo, _) => !currentPackageNames.contains(appInfo.packageName));
+      /// A sync or update brings new AppInfo objects (maybe with a new label)
+      /// that equal the old ones, so the cached cards have to go.
+      memorizedAppCards.clear();
       filteredAppsNotifier.value = getFilteredApps();
     });
 
@@ -187,7 +188,8 @@ class AppSearchManager {
       }
     }
 
-    _query = searchValue.toLowerCase();
+    /// Trimmed: accepting a keyboard suggestion appends a space.
+    _query = searchValue.trim().toLowerCase();
     final filteredApps = getFilteredApps();
     if (filteredApps.length == 1) {
       handleOnPress(context, filteredApps.first);

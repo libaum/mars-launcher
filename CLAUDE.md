@@ -50,6 +50,14 @@ Settings, double-tap → theme. The bottom-edge dead zone is covered by
 
 ## Gotchas
 
+- **Never use `onDoubleTap` around tappable content:** it delays every tap below
+  it by 300 ms. Use `DoubleTapThemeToggle` / `DoubleTapTracker`
+  (`lib/pages/double_tap.dart`). Covered by `test/regressions_test.dart`.
+- **Timers stand still while the phone sleeps.** Whatever the top row shows is
+  refreshed on resume (`AppLifecycleListener`) and pauses in the background.
+- **The app list is cached** (`Keys.cachedApps`) so search works right after a
+  cold start; the sync that follows corrects it.
+
 - **`CalenderManager`** (typo kept on purpose — grep before renaming) is not in
   GetIt; each `EventView` creates its own. Audit all uses before registering it.
 - **Top row:** `spaceBetween` with three groups — Clock · (Battery + Weather as

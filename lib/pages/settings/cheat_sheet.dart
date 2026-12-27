@@ -1,9 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
-import 'package:mars_launcher/theme/theme_manager.dart';
-import 'package:mars_launcher/services/service_locator.dart';
 
 List<(String, List<(String, String)>)> _sections(AppLocalizations l10n) => [
       (
@@ -36,7 +35,6 @@ List<(String, List<(String, String)>)> _sections(AppLocalizations l10n) => [
     ];
 
 class FlightManual extends StatelessWidget {
-  final themeManager = getIt<ThemeManager>();
 
   FlightManual({super.key});
 
@@ -76,8 +74,7 @@ class FlightManual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sections = _sections(context.l10n);
-    return GestureDetector(
-      onDoubleTap: themeManager.toggleTheme,
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(

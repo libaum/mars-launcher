@@ -90,7 +90,7 @@ class _EventViewState extends State<EventView> {
 
   @override
   void dispose() {
-    calenderLogic.stopTimer();
+    calenderLogic.dispose();
     super.dispose();
   }
 }

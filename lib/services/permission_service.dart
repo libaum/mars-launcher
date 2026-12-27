@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mars_launcher/logic/apps_manager.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -35,8 +36,15 @@ class PermissionService {
       if (await Permission.calendarFullAccess.isGranted) {
         permissionCalendarGranted.value = true;
       } else {
-        PermissionStatus status = await Permission.calendarFullAccess.request();
-        permissionCalendarGranted.value = status.isGranted;
+        /// The system dialog pauses the launcher; without this it would look
+        /// like leaving the app and close the settings page underneath.
+        final appsManager = getIt<AppsManager>()..suppressLifecycleReset = true;
+        try {
+          final status = await Permission.calendarFullAccess.request();
+          permissionCalendarGranted.value = status.isGranted;
+        } finally {
+          appsManager.suppressLifecycleReset = false;
+        }
       }
     } on PlatformException catch (e) {
       print("[PermissionService] calendar permission request failed: $e");

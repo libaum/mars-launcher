@@ -39,6 +39,7 @@ class AppsManager {
     print("[$runtimeType] INITIALISING");
     hiddenAppsNotifier = ValueNotifier((sharedPrefsManager.readStringList(Keys.hiddenApps) ?? []).toSet());
     loadRenamedAppsFromSharedPrefs();
+    _restoreCachedApps();
 
     /// Listen to change of apps (install/uninstall)
     _notifyAppChangesChannel.setMethodCallHandler(_handleAppChange);
@@ -62,7 +63,8 @@ class AppsManager {
           .toList();
       if (filtered.length == appsNotifier.value.length) return;
       appsNotifier.value = filtered;
-      renamedApps.remove(packageName);
+      if (renamedApps.remove(packageName) != null) saveRenamedAppsToSharedPrefs();
+      _saveCachedApps();
       final updated = Set<String>.from(hiddenAppsNotifier.value)..remove(packageName);
       if (updated.length != hiddenAppsNotifier.value.length) {
         hiddenAppsNotifier.value = updated;
@@ -77,7 +79,43 @@ class AppsManager {
         ..add(appInfo);
       updated.sort((a, b) => a.displayNameLower.compareTo(b.displayNameLower));
       appsNotifier.value = updated;
+      _saveCachedApps();
     }
+  }
+
+  /// The app list as of the last sync, so search works from the first frame
+  /// after a cold start instead of waiting for Android to load every label.
+  /// The sync that follows corrects whatever changed in the meantime.
+  void _restoreCachedApps() {
+    final cached = sharedPrefsManager.readData(Keys.cachedApps);
+    if (cached is! String) return;
+    try {
+      appsNotifier.value = [
+        for (final app in json.decode(cached) as List)
+          AppInfo(
+            packageName: app[JsonKeys.packageName],
+            appName: app[JsonKeys.appName],
+            systemApp: app[JsonKeys.systemApp],
+            isHidden: hiddenAppsNotifier.value.contains(app[JsonKeys.packageName]),
+            displayName: renamedApps[app[JsonKeys.packageName]],
+          ),
+      ]..sort((a, b) => a.displayNameLower.compareTo(b.displayNameLower));
+    } catch (e) {
+      print("[$runtimeType] ignoring unreadable app cache: $e");
+    }
+  }
+
+  void _saveCachedApps() {
+    final cached = json.encode([
+      for (final app in appsNotifier.value)
+        {
+          JsonKeys.packageName: app.packageName,
+          JsonKeys.appName: app.appName,
+          JsonKeys.systemApp: app.systemApp,
+        },
+    ]);
+    if (cached == sharedPrefsManager.readData(Keys.cachedApps)) return;
+    sharedPrefsManager.saveData(Keys.cachedApps, cached);
   }
 
   Future<AppInfo?> _fetchAppInfo(String packageName) async {
@@ -208,8 +246,9 @@ class AppsManager {
       }
 
       /// Sort from A-Z
-      apps.sort((a, b) => a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()));
+      apps.sort((a, b) => a.displayNameLower.compareTo(b.displayNameLower));
       appsNotifier.value = apps;
+      _saveCachedApps();
       _hasLoadedApps = true;
       print("[$runtimeType] syncInstalledApps() executed in ${stopwatch.elapsed.inMilliseconds}ms");
     } finally {

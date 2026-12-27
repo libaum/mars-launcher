@@ -19,7 +19,7 @@ class AppSearchFragment extends StatefulWidget {
   _AppSearchFragmentState createState() => _AppSearchFragmentState();
 }
 
-class _AppSearchFragmentState extends State<AppSearchFragment> with WidgetsBindingObserver {
+class _AppSearchFragmentState extends State<AppSearchFragment> {
   final appSearchManager = getIt<AppSearchManager>();
   final appsManager = getIt<AppsManager>();
 
@@ -32,7 +32,6 @@ class _AppSearchFragmentState extends State<AppSearchFragment> with WidgetsBindi
       widget.specialShortcutAppNotifier,
     );
 
-    WidgetsBinding.instance.addObserver(this);
     super.initState();
   }
 

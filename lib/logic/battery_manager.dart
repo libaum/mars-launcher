@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mars_launcher/logic/settings_manager.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 
@@ -14,6 +15,7 @@ class BatteryManager {
 
   StreamSubscription<BatteryState>? _stateSubscription;
   Timer? _refreshTimer;
+  AppLifecycleListener? _lifecycle;
 
   BatteryManager() {
     settingsManager.batteryWidgetEnabledNotifier.addListener(_handleEnabledChanged);
@@ -31,9 +33,14 @@ class BatteryManager {
     }
   }
 
-  Future<void> _activate() async {
-    await updateBatteryLevel();
+  void _activate() {
+    _lifecycle ??= AppLifecycleListener(onResume: _startRefreshing, onPause: _stopRefreshing);
+    _startRefreshing();
+  }
 
+  /// Only while the launcher is visible; nobody sees the icon otherwise.
+  void _startRefreshing() {
+    updateBatteryLevel();
     if (_stateSubscription == null) {
       _stateSubscription = _battery.onBatteryStateChanged.listen((BatteryState state) {
         print("Battery state changed: $state");
@@ -45,6 +52,12 @@ class BatteryManager {
   }
 
   void _deactivate() {
+    _lifecycle?.dispose();
+    _lifecycle = null;
+    _stopRefreshing();
+  }
+
+  void _stopRefreshing() {
     _stateSubscription?.cancel();
     _stateSubscription = null;
     _refreshTimer?.cancel();
@@ -52,10 +65,10 @@ class BatteryManager {
   }
 
   Future<void> updateBatteryLevel() async {
-    final level = await _battery.batteryLevel;
-    if (level != batteryLevelNotifier.value) {
-      print("BATTERY LEVEL: $level");
-      batteryLevelNotifier.value = level;
+    try {
+      batteryLevelNotifier.value = await _battery.batteryLevel;
+    } on PlatformException catch (e) {
+      print("[$runtimeType] could not read battery level: $e");
     }
   }
 }

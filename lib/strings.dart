@@ -55,6 +55,7 @@ class Keys {
   static const fontScaleLevel = "fontScaleLevel";
   static const onboardingCompleted = "onboardingCompleted";
   static const installedMarsApps = "installedMarsApps";
+  static const cachedApps = "cachedApps";
   static const statusBarFullyHidden = "statusBarFullyHidden";
   static const temperatureCelsius = "temperatureCelsius";
   static const temperatureUpdatedAt = "temperatureUpdatedAt";
