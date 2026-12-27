@@ -1,0 +1,6 @@
+- Apps öffnen sich sofort beim Antippen
+- Die Suche ist direkt nach einem Neustart bereit
+- Wischen reagiert auf jedem Display gleich, eine Aktion pro Wisch
+- Uhr, Akku, Wetter und Kalender sind aktuell, wenn du zurückkommst
+- Kalendertermine zeigen die richtige Zeit und den richtigen Tag
+- Aktualisierte Abhängigkeiten

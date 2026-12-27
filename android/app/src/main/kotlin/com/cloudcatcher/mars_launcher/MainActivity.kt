@@ -26,6 +26,8 @@ class MainActivity : FlutterActivity() {
     // this to the persisted setting right after startup via CHANNEL_STATUS_BAR.
     private var statusBarHidden = true
 
+    private var appChangeReceiver: AppChangeReceiver? = null
+
     /**
      * Called when the activity is starting. Sets up method channels for Flutter communication.
      * @param savedInstanceState If the activity is being re-initialized after previously being shut down then this Bundle contains the data it most recently supplied in onSaveInstanceState(Bundle).
@@ -108,7 +110,9 @@ class MainActivity : FlutterActivity() {
         MethodChannel(messenger, CHANNEL_NOTIFY_APP_CHANGES).setMethodCallHandler { call, result ->
             when (call.method) {
                 "registerAppChangeReceiver" -> {
-                    AppChangeReceiver.registerReceiver(this, MethodChannel(messenger, CHANNEL_NOTIFY_APP_CHANGES))
+                    appChangeReceiver?.let { unregisterReceiver(it) }
+                    appChangeReceiver =
+                        AppChangeReceiver.registerReceiver(this, MethodChannel(messenger, CHANNEL_NOTIFY_APP_CHANGES))
                     result.success(null)
                 }
                 else -> result.notImplemented()
@@ -127,6 +131,12 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun onDestroy() {
+        appChangeReceiver?.let { unregisterReceiver(it) }
+        appChangeReceiver = null
+        super.onDestroy()
     }
 
     /**
@@ -259,4 +269,4 @@ class MainActivity : FlutterActivity() {
             false
         }
     }
-}
+}

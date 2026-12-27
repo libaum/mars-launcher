@@ -17,7 +17,7 @@ class BatteryIcon extends StatelessWidget {
 
 class BatteryPainter extends CustomPainter {
   final int batteryLevel;
-  Color paintColor;
+  final Color paintColor;
 
   BatteryPainter({required this.batteryLevel, required this.paintColor});
 
@@ -66,7 +66,7 @@ class BatteryPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
+  bool shouldRepaint(covariant BatteryPainter oldDelegate) {
+    return oldDelegate.batteryLevel != batteryLevel || oldDelegate.paintColor != paintColor;
   }
 }

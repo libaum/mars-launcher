@@ -49,6 +49,7 @@ class TemperatureManager {
   /// Fires exactly once, when the current reading ages out, so the value also
   /// disappears while the launcher sits open. No network involved.
   Timer? _expiryTimer;
+  Timer? _sunriseSunsetTimer;
 
   /// Throttles attempts so a resume plus the startup callback don't fetch
   /// twice. Deliberately a timestamp and not an "in flight" flag: a fetch
@@ -348,12 +349,13 @@ class TemperatureManager {
     return null;
   }
 
-  void showSunriseSunsetForAFewSeconds() async {
+  void showSunriseSunsetForAFewSeconds() {
     if (sunriseSunsetString.isEmpty) return;
     final uvIndex = _currentUvIndex();
     sunriseSunsetNotifier.value =
         uvIndex == null ? sunriseSunsetString : "$sunriseSunsetString   UV: $uvIndex";
-    await Future.delayed(Duration(seconds: DURATION_SHOW_SUNRISE_SUNSET));
-    sunriseSunsetNotifier.value = "";
+    _sunriseSunsetTimer?.cancel();
+    _sunriseSunsetTimer = Timer(const Duration(seconds: DURATION_SHOW_SUNRISE_SUNSET),
+        () => sunriseSunsetNotifier.value = "");
   }
 }

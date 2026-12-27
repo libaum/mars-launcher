@@ -73,21 +73,6 @@ class AppInfo {
     }
   }
 
-  AppInfo.fromJson(Map<String, dynamic> json)
-    : packageName = json[JsonKeys.packageName],
-      appName = json[JsonKeys.appName],
-      systemApp = json[JsonKeys.systemApp],
-      isHidden = json[JsonKeys.appIsHidden],
-      _displayName = json[JsonKeys.displayName];
-
-  Map<String, dynamic> toJson() => {
-    JsonKeys.packageName: packageName,
-    JsonKeys.appName: appName,
-    JsonKeys.systemApp: systemApp,
-    JsonKeys.appIsHidden: isHidden,
-    JsonKeys.displayName: _displayName,
-  };
-
   static AppInfo fromJsonString(String jsonString) {
     Map<String, dynamic> json = jsonDecode(jsonString) as Map<String, dynamic>;
     return AppInfo(
@@ -106,10 +91,4 @@ class AppInfo {
     JsonKeys.appIsHidden: isHidden,
     JsonKeys.displayName: _displayName
   });
-
-
-
-  void hide(bool value) {
-    isHidden = value;
-  }
 }

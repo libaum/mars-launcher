@@ -137,7 +137,6 @@ class _OnboardingOverlayState extends State<OnboardingOverlay>
       /// Swallow every gesture so no step opens a real function.
       behavior: HitTestBehavior.opaque,
       onTap: () {},
-      onDoubleTap: () {},
       onLongPress: () {},
       onVerticalDragUpdate: (_) {},
       onHorizontalDragUpdate: (_) {},

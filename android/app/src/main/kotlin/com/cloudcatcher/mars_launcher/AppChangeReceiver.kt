@@ -19,7 +19,7 @@ class AppChangeReceiver(private val channel: MethodChannel) : BroadcastReceiver(
     }
 
     companion object {
-        fun registerReceiver(context: Context, channel: MethodChannel) {
+        fun registerReceiver(context: Context, channel: MethodChannel): AppChangeReceiver {
             val receiver = AppChangeReceiver(channel)
             val filter = IntentFilter().apply {
                 addAction(Intent.ACTION_PACKAGE_ADDED)
@@ -27,6 +27,7 @@ class AppChangeReceiver(private val channel: MethodChannel) : BroadcastReceiver(
                 addDataScheme("package")
             }
             context.registerReceiver(receiver, filter)
+            return receiver
         }
     }
 }

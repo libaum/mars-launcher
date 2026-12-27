@@ -5,7 +5,6 @@ const CLEAR_SHARED_PREFS_ON_DEBUG_START = false; // only used in debug builds
 const ASK_TO_BE_DEFAULT_LAUNCHER = false; /// Ask on first startup to be default launcher
 const DURATION_SHOW_SUNRISE_SUNSET = 5; /// in seconds
 
-const int MIN_NUM_OF_SHORTCUT_ITEMS = 0;
 const int MAX_NUM_OF_SHORTCUT_ITEMS = 7;
 const int NUMBER_OF_SHORTCUT_ITEMS_ON_STARTUP = 4;
 const int TEMPERATURE_MIN_REFRESH_MINUTES = 30; /// don't refetch more often than this

@@ -66,7 +66,7 @@ const List<MarsApp> marsApps = [
   MarsApp(name: "Mars North", packageName: "com.catchingclouds.marsnorth", private: true),
   MarsApp(name: "Mars Log", packageName: "com.catchingclouds.marslog", private: true),
   // New vendor prefix (NEW_APP.md) — release build, not the `.debug` variant.
-  MarsApp(name: "Mars Books", packageName: "com.catchingcomets.marsbooks", private: true),
+  MarsApp(name: "Mars Books", packageName: "com.catchingcomets.marsbooks"),
 ];
 
 String _stripMarsPrefix(String name) =>

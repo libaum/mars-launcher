@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/pages/dialogs/background_color_dialog.dart';
 import 'package:mars_launcher/pages/dialogs/search_color_dialog.dart';
 import 'package:mars_launcher/pages/settings/utils.dart';
@@ -15,21 +16,12 @@ class SettingsColors extends StatefulWidget {
   State<SettingsColors> createState() => _SettingsColorsState();
 }
 
-class _SettingsColorsState extends State<SettingsColors> with WidgetsBindingObserver {
+class _SettingsColorsState extends State<SettingsColors> {
   final themeManager = getIt<ThemeManager>();
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: () {
-        themeManager.toggleTheme();
-      },
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(

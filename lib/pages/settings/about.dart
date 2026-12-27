@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
-import 'package:mars_launcher/theme/theme_manager.dart';
-import 'package:mars_launcher/services/service_locator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Credits extends StatefulWidget {
@@ -14,26 +13,13 @@ class Credits extends StatefulWidget {
   State<Credits> createState() => _CreditsState();
 }
 
-class _CreditsState extends State<Credits> with WidgetsBindingObserver {
-  final themeManager = getIt<ThemeManager>();
+class _CreditsState extends State<Credits> {
 
   static const String supportEmail = 'contact@catchingcomets.dev';
   static const String storeUrl =
       'https://play.google.com/store/apps/details?id=com.cloudcatcher.mars_launcher';
   static const String marsDevPage =
       'https://play.google.com/store/apps/dev?id=7784376568737667246';
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
 
   Future<void> _open(String url) async {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -85,8 +71,7 @@ class _CreditsState extends State<Credits> with WidgetsBindingObserver {
     final bodyPrimary = TEXT_STYLE_ABOUT_BODY.copyWith(height: 1.5, color: primary);
     final bodySecondary = TEXT_STYLE_ABOUT_BODY.copyWith(height: 1.5, color: secondary);
 
-    return GestureDetector(
-      onDoubleTap: () => themeManager.toggleTheme(),
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(

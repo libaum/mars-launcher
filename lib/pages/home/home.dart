@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/pages/font_scale.dart';
 import 'package:mars_launcher/logic/app_search_manager.dart';
 import 'package:mars_launcher/logic/apps_manager.dart';
@@ -50,12 +51,18 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   final temperatureManager = getIt<TemperatureManager>();
   final appsManager = getIt<AppsManager>();
   final sharedPrefsManager = getIt<SharedPrefsManager>();
-  final sensitivity = 8;
+
+  /// How far a finger travels before a drag counts as a swipe. A distance, not
+  /// a per-event delta: those halve on a 120 Hz screen, which made the same
+  /// swipe twice as hard to trigger there.
+  static const double _swipeDistance = 40;
+  final _doubleTap = DoubleTapTracker();
 
   final ValueNotifier<HomeView> homeViewNotifier = ValueNotifier(HomeView.shortcuts);
   final GlobalKey _shortcutsKey = GlobalKey();
   bool _allowVerticalDrag = true;
-  bool _verticalDragConsumed = false;
+  double _dragDistance = 0;
+  bool _dragConsumed = false;
   bool _showOnboarding = false;
   Timer? _suppressResetTimer;
 
@@ -114,6 +121,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       onPopInvokedWithResult: (didPop, result) {_onWillPop(didPop);},
       child: GestureDetector(
         /// SWIPE DETECTION
+        onHorizontalDragStart: (_) => _startDrag(),
         onHorizontalDragUpdate: _horizontalDragHandler,
         onVerticalDragStart: (details) => _verticalDragStartHandler(context, details),
         onVerticalDragUpdate: _verticalDragHandler,
@@ -125,8 +133,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
             MaterialPageRoute(builder: (context) => const Settings()),
           );
         },
-        onDoubleTap: () {
-          themeManager.toggleTheme();
+        onTapUp: (details) {
+          if (_doubleTap.isDoubleTap(details)) themeManager.toggleTheme();
         },
         onPanDown: (details) {
           FocusScopeNode currentFocus = FocusScope.of(context);
@@ -197,45 +205,55 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     return;
   }
 
-  _horizontalDragHandler(details) {
+  /// One action per drag gesture, vertical or horizontal.
+  void _startDrag() {
+    _dragDistance = 0;
+    _dragConsumed = false;
+  }
+
+  _horizontalDragHandler(DragUpdateDetails details) {
     /// Horizontal shortcuts only react on the shortcuts view.
-    if (homeViewNotifier.value != HomeView.shortcuts) {
+    if (_dragConsumed || homeViewNotifier.value != HomeView.shortcuts) {
       return;
     }
 
-    if (details.delta.dx > sensitivity) {
+    _dragDistance += details.delta.dx;
+    if (_dragDistance > _swipeDistance) {
       /// Right Swipe
+      _dragConsumed = true;
       appShortcutsManager.swipeRightAppNotifier.value.open();
-    } else if (details.delta.dx < -sensitivity) {
+    } else if (_dragDistance < -_swipeDistance) {
       /// Left Swipe
+      _dragConsumed = true;
       appShortcutsManager.swipeLeftAppNotifier.value.open();
     }
   }
 
-  _verticalDragHandler(details) {
-    if (!_allowVerticalDrag || _verticalDragConsumed) {
+  _verticalDragHandler(DragUpdateDetails details) {
+    if (!_allowVerticalDrag || _dragConsumed) {
       return;
     }
 
-    if (details.delta.dy > sensitivity) { /// Down Swipe: search -> shortcuts -> marsApps
+    _dragDistance += details.delta.dy;
+    if (_dragDistance > _swipeDistance) { /// Down Swipe: search -> shortcuts -> marsApps
       if (homeViewNotifier.value == HomeView.search) {
         homeViewNotifier.value = HomeView.shortcuts;
       } else if (homeViewNotifier.value == HomeView.shortcuts) {
         homeViewNotifier.value = HomeView.marsApps;
       }
-      _verticalDragConsumed = true;
-    } else if (details.delta.dy < -sensitivity) { /// Up Swipe: marsApps -> shortcuts -> search
+      _dragConsumed = true;
+    } else if (_dragDistance < -_swipeDistance) { /// Up Swipe: marsApps -> shortcuts -> search
       if (homeViewNotifier.value == HomeView.marsApps) {
         homeViewNotifier.value = HomeView.shortcuts;
       } else if (homeViewNotifier.value == HomeView.shortcuts) {
         homeViewNotifier.value = HomeView.search;
       }
-      _verticalDragConsumed = true;
+      _dragConsumed = true;
     }
   }
 
   void _verticalDragStartHandler(BuildContext context, DragStartDetails details) {
-    _verticalDragConsumed = false; /// One view transition per drag gesture
+    _startDrag();
     _allowVerticalDrag = _isDragStartAboveSystemGestureArea(context, details.globalPosition.dy) &&
         _isDragStartBelowStatusBar(context, details.globalPosition.dy);
   }

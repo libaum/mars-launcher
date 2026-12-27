@@ -16,12 +16,26 @@ class Clock extends StatefulWidget {
 }
 
 class _ClockState extends State<Clock> {
-  late final clockLogic;
+  late final ClockLogic clockLogic;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
-    clockLogic = ClockLogic(widget.is24HourFormat);
     super.initState();
+    clockLogic = ClockLogic(widget.is24HourFormat);
+
+    /// Timers stand still while the phone sleeps, so after waking the pending
+    /// tick can be up to a minute late. Set the time on every return instead.
+    _lifecycle = AppLifecycleListener(
+      onResume: clockLogic.start,
+      onPause: clockLogic.stopTimer,
+    );
+  }
+
+  @override
+  void didUpdateWidget(Clock oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    clockLogic.setFormat(widget.is24HourFormat);
   }
 
   @override
@@ -36,6 +50,7 @@ class _ClockState extends State<Clock> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     clockLogic.stopTimer();
     super.dispose();
   }
@@ -44,24 +59,30 @@ class _ClockState extends State<Clock> {
 class ClockLogic {
   final timeNotifier = ValueNotifier("");
   Timer? _timer;
-  final DateFormat _fmt;
+  bool _is24HourFormat;
 
-  ClockLogic(bool is24HourFormat) : _fmt = DateFormat(is24HourFormat ? 'Hm' : 'jm') {
-    _updateClock();
-    _scheduleNextTick();
+  ClockLogic(this._is24HourFormat) {
+    start();
   }
 
-  void _scheduleNextTick() {
+  /// Show the current time and tick on every full minute from here on.
+  void start() {
+    _timer?.cancel();
+    _updateClock();
     final now = DateTime.now();
     final msUntilNextMinute = (60 - now.second) * 1000 - now.millisecond;
-    _timer = Timer(Duration(milliseconds: msUntilNextMinute), () {
-      _updateClock();
-      _scheduleNextTick();
-    });
+    _timer = Timer(Duration(milliseconds: msUntilNextMinute), start);
+  }
+
+  /// Called while building, so the text itself changes after the frame.
+  void setFormat(bool is24HourFormat) {
+    if (is24HourFormat == _is24HourFormat) return;
+    _is24HourFormat = is24HourFormat;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateClock());
   }
 
   void _updateClock() {
-    timeNotifier.value = _fmt.format(DateTime.now());
+    timeNotifier.value = DateFormat(_is24HourFormat ? 'Hm' : 'jm').format(DateTime.now());
   }
 
   void stopTimer() {

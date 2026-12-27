@@ -30,8 +30,8 @@ class AppShortcutsFragment extends StatelessWidget {
     return context.l10n.notSet;
   }
 
-  callbackHandleOnLongPress(BuildContext context, AppInfo appInfo) {
-    int shortcutIndex = appShortcutsManager.shortcutAppsNotifier.value.indexOf(appInfo);
+  /// By slot, not by app: the same app may sit in more than one slot.
+  void _chooseAppForSlot(BuildContext context, int shortcutIndex) {
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -66,7 +66,7 @@ class AppShortcutsFragment extends StatelessWidget {
                           isShortcutItem: true,
                           placeholderText: _placeholderFor(context, visibleApps[i]),
                           callbackHandleOnPress: callbackOpenApp,
-                          callbackHandleOnLongPress: callbackHandleOnLongPress,
+                          callbackHandleOnLongPress: (context, _) => _chooseAppForSlot(context, i),
                         ),
                     ],
                   );

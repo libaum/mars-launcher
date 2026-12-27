@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 import 'package:mars_launcher/data/app_info.dart';
 import 'package:mars_launcher/logic/apps_manager.dart';
 import 'package:mars_launcher/theme/theme_constants.dart';
-import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/pages/fragments/cards/hidden_app_card.dart';
 import 'package:mars_launcher/services/service_locator.dart';
 
@@ -15,15 +15,8 @@ class HiddenApps extends StatefulWidget {
   State<HiddenApps> createState() => _HiddenAppsState();
 }
 
-class _HiddenAppsState extends State<HiddenApps> with WidgetsBindingObserver {
-  final themeManager = getIt<ThemeManager>();
+class _HiddenAppsState extends State<HiddenApps> {
   final appsManager = getIt<AppsManager>();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
 
   void callbackRemoveFromHiddenApps(appInfo) {
     appsManager.updateHiddenApps(appInfo.packageName, false);
@@ -33,10 +26,7 @@ class _HiddenAppsState extends State<HiddenApps> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final title = context.l10n.settingsHiddenApps;
 
-    return GestureDetector(
-      onDoubleTap: () {
-        themeManager.toggleTheme();
-      },
+    return DoubleTapThemeToggle(
       child: Scaffold(
         appBar: defaultTargetPlatform == TargetPlatform.linux
             ? AppBar(

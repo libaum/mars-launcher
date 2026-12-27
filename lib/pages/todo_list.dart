@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mars_launcher/pages/double_tap.dart';
 import 'package:mars_launcher/l10n/l10n.dart';
 
-import 'package:mars_launcher/theme/theme_manager.dart';
 import 'package:mars_launcher/logic/todo_manager.dart';
 import 'package:mars_launcher/pages/fragments/cards/todo_list_card.dart';
 import 'package:mars_launcher/services/service_locator.dart';
@@ -18,7 +18,6 @@ class TodoList extends StatefulWidget {
 }
 
 class _TodoListState extends State<TodoList> {
-  final themeManager = getIt<ThemeManager>();
   final todoManager = getIt<TodoManager>();
   late final NewTodoTextField _newTodoTextField =
       NewTodoTextField(callbackAddTodo: todoManager.addTodo);
@@ -28,10 +27,7 @@ class _TodoListState extends State<TodoList> {
     final title = context.l10n.todoTitle;
     final textDeleteAll = context.l10n.todoClearAll;
 
-    return GestureDetector(
-      onDoubleTap: () {
-        themeManager.toggleTheme();
-      },
+    return DoubleTapThemeToggle(
       onTap: () { /// On tap outside of keyboard unfocus
         FocusScope.of(context).unfocus();
       },

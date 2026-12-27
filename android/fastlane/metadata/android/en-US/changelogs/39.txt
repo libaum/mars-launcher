@@ -1,0 +1,6 @@
+- Apps open the moment you tap them
+- Search is ready right after a restart
+- Swipes work the same on every screen, one action per swipe
+- Clock, battery, weather and calendar are up to date when you come back
+- Calendar events show the right time and day
+- Updated dependencies
