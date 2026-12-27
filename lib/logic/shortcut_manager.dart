@@ -93,7 +93,7 @@ class AppShortcutsManager {
   Future<void> loadShortcutAppsFromSharedPrefs() async {
     print("[$runtimeType] LOADING APPS FROM SHARED PREFS");
     shortcutAppsNotifier = ShortcutAppsNotifier(List.generate(MAX_NUM_OF_SHORTCUT_ITEMS, (index) =>
-        AppInfo.fromJsonString(sharedPrefsManager.readDataWithDefault("shortcut$index", getUninitializedShortcutAppInfo(index)))));
+        AppInfo.fromJsonString(sharedPrefsManager.readDataWithDefault("shortcut$index", getUninitializedShortcutAppInfo(index).toJsonString()))));
 
     final jsonStringClockApp = sharedPrefsManager.readData(Keys.typeAppClock) ?? getUninitializedAppInfo(Keys.typeAppClock).toJsonString();
     final jsonStringBatteryApp = sharedPrefsManager.readData(Keys.typeAppBattery) ?? getUninitializedAppInfo(Keys.typeAppBattery).toJsonString();

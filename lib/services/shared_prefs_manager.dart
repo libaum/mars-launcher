@@ -56,11 +56,6 @@ class SharedPrefsManager {
     return objList;
   }
 
-  Future<bool> deleteData(String key) async {
-    printSharedPrefAccess("[SharedPrefsManager] DELETE $key");
-    return _prefs.remove(key);
-  }
-
   Future<bool> clearAll() async {
     printSharedPrefAccess("[SharedPrefsManager] CLEAR ALL");
     return _prefs.clear();

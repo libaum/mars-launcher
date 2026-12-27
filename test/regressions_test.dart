@@ -236,4 +236,15 @@ void main() {
       expect(describeNextEvent([], DateTime(2026, 6, 1, 9)), Strings.textCalendarEmpty);
     });
   });
+
+  testWidgets('starts when a stored home slot is missing', (tester) async {
+    // Prefs of an older version or a cut-off write: slot 6 was never saved.
+    await _setUpApp(['Maps']);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('shortcut6');
+    final shortcuts = AppShortcutsManager();
+    expect(shortcuts.shortcutAppsNotifier.value.length, 7);
+    expect(shortcuts.shortcutAppsNotifier.value[0].appName, 'Maps');
+    expect(shortcuts.shortcutAppsNotifier.value[6].appName, Strings.appNameUninitialized);
+  });
 }

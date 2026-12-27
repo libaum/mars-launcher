@@ -1,12 +1,14 @@
-Ein minimalistischer Launcher, der deinen Homescreen ruhig und schnell macht. Kein Icon-Raster, in dem man sich verliert, kein Lärm, der dich ablenkt. Nur die wenigen Dinge, die du wirklich brauchst, ein paar schnelle Gesten entfernt.
+Ein Handy sollte ein Werkzeug sein: in die Hand nehmen, benutzen, weglegen. Mars Launcher macht deinen Homescreen genau dazu. Ein paar Worte auf ruhigem Grund, jede App nur eine Geste entfernt.
 
-- Nach oben wischen und tippen: öffnet die App, sobald deine Eingabe eindeutig ist, ganz ohne extra Antippen
-- Textbasierte Shortcuts: antippen öffnet, gedrückt halten weist neu zu, bis zu sieben Apps
-- Wische nach links oder rechts für zwei weitere Shortcuts, sofort griffbereit
-- Uhrzeit, Wetter, Kalender und Akku auf einen Blick. Gedrückt halten zeigt mehr: bei der Uhr einen Wecker, beim Kalender eine To-Do-Liste, beim Wetter Sonnenauf- und -untergang.
-- Dark- und Light-Mode, Farben nach deinem Geschmack
-- Keine Werbung, kein Tracking, keine Datensammlung. Nie.
+Kein Icon-Raster. Keine roten Zähler. Kein Feed.
 
-Ich habe den Launcher gebaut, der mir gefehlt hat. Auf ein Dumbphone umzusteigen kam für mich nicht infrage, aber mein Handy sollte sich so anfühlen. Ich nutze ihn seitdem jeden Tag und habe ihn nach und nach an mein echtes Leben angepasst. Ein Wisch nach unten zeigt dir auch den Rest der Mars-Familie, dieselbe Idee, ein Tool nach dem anderen, nur einen Wisch entfernt.
+- Eine Suche, die für dich öffnet: nach oben wischen und tippen. Sobald nur noch eine App passt, geht sie auf.
+- Bis zu sieben Apps auf dem Homescreen, als schlichter Text. Antippen öffnet, gedrückt halten ändert.
+- Zwei weitere Apps mit einem Wisch nach links und nach rechts.
+- Uhrzeit, Wetter, Kalender und Akku in einer ruhigen Zeile. Halte die Uhr gedrückt für einen Wecker, das Wetter für Sonnenauf- und -untergang, den Kalender für eine kleine To-do-Liste.
+- Dunkel, hell oder eine eigene Hintergrundfarbe. Doppeltippen wechselt.
+- Keine Werbung, kein Tracking, kein Konto.
+
+Auf ein Dumbphone umzusteigen kam für mich nicht infrage, aber mein Handy sollte sich so anfühlen. Also habe ich den Launcher gebaut, der mir gefehlt hat. Ich nutze ihn seitdem jeden Tag, und alles darin ist da, weil ich es gebraucht habe.
 
 Mars — Minimalist And Really Simple. Eine wachsende Familie kleiner, ruhiger Tools nach einer Idee: ein Problem gut lösen und nie um deine Aufmerksamkeit kämpfen. Keine Werbung, kein Tracking, nichts, das dich fesseln soll. Von einer Person gemacht, aus Überzeugung — Werkzeuge, die für dich arbeiten, nicht gegen dich.

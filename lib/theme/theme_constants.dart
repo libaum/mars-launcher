@@ -10,8 +10,6 @@ const COLOR_DARK_BACKGROUND = Colors.black;
 const COLOR_DARK_PRIMARY = Colors.white;
 
 const COLOR_ACCENT = Color(0xffc9184a);
-const COLOR_ACCENT_HIGHLIGHT = Color(0xffEA4876);
-const COLOR_DIALOG_BUTTONS = Color(0xffFF6F5C);
 
 /// Curated background presets offered alongside the free color picker.
 /// Light presets stay light enough for black text, dark presets stay dark enough for white text.
@@ -56,8 +54,6 @@ const TEXT_STYLE_APP_SMALL = TextStyle(fontSize: 20, fontWeight: FontWeight.w200
 const TEXT_STYLE_APP_LARGE = TextStyle(fontSize: 30, fontWeight: FontWeight.w300);
 const TEXT_STYLE_TOP_ROW = TextStyle(fontSize: FONT_SIZE_TOP_ROW, fontWeight: FontWeight.w400, fontFeatures: [FontFeature.tabularFigures()]);
 
-const TEXT_STYLE_CHEAT_SHEET = TextStyle(fontSize: 18, fontWeight: FontWeight.w200);
-const TEXT_STYLE_INPUT_HINT = TextStyle(fontSize: 18, fontWeight: FontWeight.w300);
 const TEXT_STYLE_ABOUT_BODY = TextStyle(fontSize: 15, fontWeight: FontWeight.w200);
 
 const TEXT_STYLE_DIALOG_TITLE = TextStyle(fontSize: 20, fontWeight: FontWeight.w300);
